@@ -1,0 +1,79 @@
+# Gate G1 breadboard test: can this radio hear one Honeywell 5800 sensor?
+# Board: classic ESP-WROOM-32 dev board (NOT the ESP32-S3 on the final PCB).
+#
+#   CC1101 module    ESP32 dev board
+#   VCC              3V3     <- never 5V or VIN, it kills the module
+#   GND              GND
+#   SCK              GPIO18
+#   MISO / GDO1      GPIO19
+#   MOSI             GPIO23
+#   CSN              GPIO27
+#   GDO0             GPIO26  <- received signal
+#   GDO2             GPIO25  (not used by this test)
+#
+# Find each pin by the NAME printed on the module. The pin order differs by seller.
+# Antenna: 217 mm of straight wire on ANT.
+#
+#   esphome run firmware/breadboard-esp32.yaml
+#
+# Open and close a door sensor about a meter away. Success looks like:
+#   HONEYWELL id=7726B channel=8 OPEN ...
+# No Wi-Fi is needed: results print over the USB cable.
+
+esphome:
+  name: alarm-breadboard
+  friendly_name: Alarm breadboard test
+  includes:
+    - honeywell_345.h
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+  miso_pin: GPIO19
+
+cc1101:
+  id: radio
+  cs_pin: GPIO27
+  frequency: 345.0MHz
+  modulation_type: ASK/OOK
+  # One half bit is 156 us, so 1 / 156 us = 6400 per second.
+  symbol_rate: 6400
+  # Wide, because old sensors drift. Try 203kHz if there is too much noise.
+  filter_bandwidth: 325kHz
+
+globals:
+  - id: frames
+    type: uint32_t
+    initial_value: "0"
+
+remote_receiver:
+  pin: GPIO26
+  # Shortest real pulse is 156 us. Shorter ones are noise.
+  filter: 60us
+  # Longest gap inside a frame is 312 us.
+  idle: 1ms
+  receive_symbols: 384
+  rmt_symbols: 384
+  # Uncomment to see every pulse if nothing decodes:
+  # dump: raw
+  on_raw:
+    then:
+      - lambda: |-
+          auto f = honeywell_345::decode(x);
+          if (!f) return;
+          id(frames)++;
+          ESP_LOGI("HONEYWELL", "id=%05X channel=%u %s%s%s%s (event 0x%02X, frame #%u)",
+                   (unsigned) f->id, (unsigned) f->channel,
+                   f->open() ? "OPEN" : "CLOSED",
+                   f->tamper() ? " TAMPER" : "",
+                   f->low_battery() ? " LOW-BATTERY" : "",
+                   f->heartbeat() ? " HEARTBEAT" : "",
+                   (unsigned) f->event, (unsigned) id(frames));

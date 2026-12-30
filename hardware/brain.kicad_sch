@@ -2474,7 +2474,7 @@
 		(property "Description" "" (at 345.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C55160383" (at 345.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "KH-2.54FH-2X4P-H5.0" (at 345.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Assembly" "Surface-mount" (at 345.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Assembly" "Through-hole" (at 345.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "cba206b9-17ac-58ad-bf9f-df2a4c253ace"))
 		(pin "3" (uuid "ee5f0f2f-0a48-5273-be0b-1e16ee5a5701"))
 		(pin "5" (uuid "38dd80a1-f9ce-57d6-8c4a-8ef97dc1f291"))

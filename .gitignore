@@ -12,3 +12,9 @@ secrets.yaml
 ~*
 fp-info-cache
 _autosave-*
+
+# Made by hardware/tools
+__pycache__/
+hardware/tools/symbols/
+hardware/tools/out/
+hardware/tools/pcb/fr/

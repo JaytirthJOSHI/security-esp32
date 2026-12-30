@@ -2,7 +2,13 @@
 
 **Alarm Rescue Board:** one board in a locked metal box. It holds an ESP32 board and a CC1101 radio in sockets, listens to Honeywell 5800 wireless sensors at 345 MHz, drives a siren and a speaker, and keeps running from a 12 V battery when the power goes out.
 
-**Status: schematic draft 2 and PCB layout draft 1. Nothing has been built or tested.** The layout is auto-routed and has not been reviewed for power, heat or radio noise yet, and the part positions still need checking against the real box and modules. Do not order it yet.
+**Status: schematic draft 2 and PCB layout draft 1. Nothing has been built or tested.** The layout is auto-routed, and heat and part positions still need checking against the real box and modules. Do not order it yet.
+
+**Fix before ordering:**
+- Q205 is too small if a battery is connected backwards or shorted while wall power is on. Until it is changed, unplug the adapter before touching the battery.
+- D101 leaves almost no margin with a 24 V adapter. Plan on a 19 to 20 V adapter, 1.5 A or more.
+
+To open the design in EasyEDA Pro, import `hardware/easyeda/alarm-easyeda.zip`. It is the same circuit on one page.
 
 This is a hobby project, not a certified alarm. Do not use it for smoke, fire or carbon monoxide, and do not rely on it to call for help.
 

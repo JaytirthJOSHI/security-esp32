@@ -34,7 +34,7 @@ A clean ERC does not mean the circuit works.
 
 **H1. High. ESP32 board not identified.** Sheet 3. The sockets fit one 38-pin layout only. *Fix:* count the pins, compare the printed names with sheet 3, and measure the row gap.
 
-**H2. High. Wi-Fi antenna.** If the ESP32 board has no antenna socket, Wi-Fi will not work in the closed box. *Fix:* look for the socket. If there is none, buy a board with a 32U or 32UE module.
+**H2. High. Wi-Fi antenna.** The ESP32 board has only a printed antenna, which the closed metal box blocks. *Fix:* test it in front of the opened round knockout first. If that is too weak, buy a board with a 32U or 32UE module.
 
 **H3. High. Adapter above 24 V.** Sheet 1. The charger is rated to 30 V and the surge diode starts near 26 V. A wrong adapter can destroy the board. *Fix:* use 18 to 24 V DC only, centre positive, and measure it before plugging in. There is no reverse-polarity protection apart from D101 and the fuse F101.
 

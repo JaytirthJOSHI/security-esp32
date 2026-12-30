@@ -25,7 +25,7 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 
 - [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
 - [ ] Hole or screw size: ______
-- [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its bottom edge near the box floor)
+- [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its right edge near the right wall)
 - [ ] Clearance above that area with the lid shut: ______ mm
 
 The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is 16 mm.
@@ -47,15 +47,17 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] Existing cable holes: position and diameter: ______
 - [ ] Does the adapter's cable or plug fit through one? A 5.5 mm plug needs a 12 mm hole: ______
 - [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
-- [ ] Free space **under** the box, for that antenna: ______ mm
-- [ ] Is there a vent hole of about 12 mm in the box floor already? Position: ______
-- [ ] Spot for a Wi-Fi antenna, on the top or side, 100 mm or more from the first: ______
+- [ ] Free space to the **right** of the box, for that antenna: ______ mm
+- [ ] Hole in the **right** wall: diameter ______ mm, its middle to the box floor ______ mm, its middle to the back wall ______ mm
+- [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
+- [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
+- [ ] What is the box mounted on: drywall, wood, brick or metal? ______
+- [ ] **Wi-Fi test:** put a phone inside on 2.4 GHz Wi-Fi with mobile data off, shut the lid, and call it over an app. Does it ring? ______
 
 ## 5. The parts you already have
 
 - [ ] ESP32 board: name printed on it ______, pins **per side** ______ (19 fits, 15 does not)
 - [ ] ESP32 board: gap between the two pin rows, centre to centre: ______ mm
-- [ ] ESP32 board: is there a tiny round gold antenna socket, or only a zigzag printed antenna? ______
 - [ ] ESP32 board: length ______ width ______ mm
 - [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
 - [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm

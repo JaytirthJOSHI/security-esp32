@@ -41,28 +41,28 @@ The adapter is always at a higher voltage than the battery, so the battery rests
 
 **LT3652HV, for the record.** Its pins have now been checked against the datasheet (p. 2, 7 and 8) and your values were right: 1.00M and 324k give about 13.5 V, and 0.2 ohm gives 0.5 A. It stays a fallback if the CN3768 disappoints.
 
-## Antennas
+## Antennas and box layout
 
-A closed metal box blocks both radios. Both antennas must be outside.
+A closed metal box blocks both radios. The box already has a hole in the right wall, about 22 mm by eye.
 
 ![Box layout](box-layout.svg)
 
-**345 MHz (sensors).** The radio plugs into the bottom edge of the board with its screw connector pointing down. The antenna from the 24 h test screws on from outside, through a hole in the box floor. No cable or adapter.
+**345 MHz (sensors).** The radio plugs into the right edge of the board with its screw connector pointing right. The antenna from the 24 h test screws on from outside, through the side hole. No drilling, cable or adapter.
 
-- Drill 12 mm, or 2 mm more than the widest part of the antenna's nut. The nut then fits through the hole, so the radio does not have to line up perfectly.
-- Mount the board first, then mark the hole. The drawing's sizes are estimates.
-- The board's bottom edge sits about 5 mm above the box floor.
-- Leave free space under the box for the antenna. The box cannot stand on a shelf.
+- The hole looks about 60 mm above the box floor and 20 mm from the back wall. The radio on 8 mm standoffs ends up about 18 mm from the back wall, so it should line up. Measure before layout.
 - Hold the radio's connector still while screwing the antenna on, and support the radio so its socket does not carry the load.
-- **Fallback:** keep the radio anywhere and use an SMA cable to an SMA female-to-female bulkhead adapter in a 6.5 mm hole.
+- Leave the right side of the box free. Turn the antenna upright if it has a hinge.
+- **Fallback:** keep the radio anywhere and use an SMA cable to an SMA female-to-female bulkhead adapter.
 
-**2.4 GHz (Wi-Fi).** This depends on the ESP32 board.
+**Power cable.** It comes in through the knockout in the **left** wall, away from the antenna, because the adapter's cable can carry noise. It runs over the battery to the top left of the board, where the power parts are. Fit a rubber grommet so the metal edge cannot cut it. The battery stands about 18 mm off the left wall to leave room.
 
-- **Tiny round antenna socket** (U.FL or IPEX): add a U.FL to RP-SMA bulkhead cable and a Wi-Fi antenna. Some boards also need a tiny resistor moved to switch to the socket.
-- **Only a printed zigzag antenna:** it cannot work from inside the box. Get a board with an ESP32-WROOM-32**U** or 32**UE** module.
-- **Do not mix SMA and RP-SMA.** They screw together but do not connect.
+**2.4 GHz (Wi-Fi).** The ESP32 board has only a printed antenna, so it needs a gap in the metal. Three options:
 
-Keep the two antennas at least 100 mm apart. Take the board and battery out before drilling, because metal chips cause shorts.
+1. **Try first, free:** put the ESP32's antenna end in front of the big round knockout in the back of the box, bottom right, and punch that knockout out. It is about 65 mm wide, which is large enough for 2.4 GHz to get through. It only helps if the wall behind is drywall or wood. **Not tested.**
+2. **About 8 dollars:** an ESP32 board with a 32U or 32UE module and its own Wi-Fi antenna.
+3. **No Wi-Fi:** sensors and siren can still work, but Home Assistant cannot see the board.
+
+Take the board and battery out before punching or drilling, because metal chips cause shorts.
 
 ## Power budget
 
@@ -94,6 +94,7 @@ A flat 7 Ah battery takes about 18 hours to charge.
 ## Battery safety
 
 - 12 V sealed lead-acid only. Never lithium.
+- **Never connect an old alarm transformer.** Those give AC. This board needs 18 to 24 V **DC**.
 - Put a 5 A blade fuse in the red battery wire, close to the battery.
 - Cover both terminals. A bare tab touching the metal box can start a fire.
 - Leave the vent holes open. These batteries can give off hydrogen, above all if overcharged.

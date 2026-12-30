@@ -51,8 +51,10 @@ The order has to go through EasyEDA, because the coupon asks for a project made 
 
 Put JLCPCB's preview next to [part-directions.png](part-directions.png).
 
-- [ ] **Q205 and Q207 first.** Their rotation in the file is a guess. The big metal tab must cover the big pad.
-- [ ] Then D104, C205, U341 and D101, which are new in draft 3.
+The first preview, on 2026-12-30, showed D101 backwards and Q205 and Q207 0.8 mm off their pads. The placement file is corrected, but the new one has not been seen in the preview yet.
+
+- [ ] **D101 first.** The stripe must be at the end marked K, next to C101. Backwards, it shorts the 19 V input.
+- [ ] **Q205 and Q207.** The big metal tab must cover the big pad, and both legs must lie on their small pads.
 - [ ] Then everything else with a red mark, and the screw terminals.
 
 If one is wrong, turn it in the preview, or leave a note for JLCPCB with the part's name.

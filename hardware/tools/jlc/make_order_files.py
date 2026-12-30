@@ -7,10 +7,11 @@ import pcbnew
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pcb'))
 from net import load
 
-# JLCPCB counts rotation differently from KiCad for these. Read off its preview on 2026-12-30.
-# The corrected file has NOT been seen in the preview yet. TO-252 (Q205, Q207) was not in that preview:
-# its 180 is a guess from SOT-23, which is drawn the same way round. Check it first.
-TURN = [(('SOT-23', 'TSOT-23', 'D_DO-15', 'TO-252'), 180), (('SOIC-8', 'TSSOP-28'), 270), (('PinSocket', 'PinHeader'), 90)]
+# JLCPCB counts rotation differently from KiCad for these. Read off its previews on 2026-12-30.
+# D_DO-15 (D101) must NOT be turned: with 180 the preview showed its stripe on the GND side.
+TURN = [(('SOT-23', 'TSOT-23', 'TO-252'), 180), (('SOIC-8', 'TSSOP-28'), 270), (('PinSocket', 'PinHeader'), 90)]
+# JLCPCB places these by the middle of the pads. KiCad's own middle point is 0.84 mm nearer the tab.
+MIDDLE = ('TO-252',)
 key = lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r)))
 board, netlist, out = sys.argv[1:4]
 parts, _ = load(netlist)
@@ -23,6 +24,10 @@ for f in pcbnew.LoadBoard(board).GetFootprints():
         xs = [mm(p.GetPosition().x) for p in pads]
         ys = [mm(p.GetPosition().y) for p in pads]
         x, y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    if f.GetFPIDAsString().split(':')[-1].startswith(MIDDLE):
+        boxes = [p.GetBoundingBox() for p in pads]
+        x = mm(min(q.GetLeft() for q in boxes) + max(q.GetRight() for q in boxes)) / 2
+        y = mm(min(q.GetTop() for q in boxes) + max(q.GetBottom() for q in boxes)) / 2
     pos[f.GetReference()] = (round(x, 3), round(-y, 3), 'Top' if f.GetLayer() == pcbnew.F_Cu else 'Bottom', round(f.GetOrientationDegrees()) % 360)
 groups, left_out = collections.defaultdict(list), []
 for ref, c in parts.items():

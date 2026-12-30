@@ -32,6 +32,10 @@ A clean ERC does not mean the circuit works.
 
 ## Open problems
 
+**H0. Critical, fixed. Radio socket was mirrored.** The first CC1101 footprint had its two pin columns swapped, so the radio would have been wired wrong and probably damaged. The wiring check cannot see this. *Fixed:* it now uses the pattern that matches the seller's pin drawing. *Before ordering:* hold the real radio over a 1:1 print of the board.
+
+**H0b. Open. Resettable fuses F101 and F201** are 11.4 mm wide, but their footprint only leaves 7.7 mm. *Fix:* leave the extra room in the PCB layout.
+
 **H1. Was high, now medium. ESP32 board.** Sheet 3. The board has 15 pins per side, so the first 19-pin sockets would not have fitted. They are now 15-pin sockets in the order shown in the seller's photo. *Fix:* compare the names printed on the real board with sheet 3, and measure the row gap.
 
 **H2. Was high, now low. Wi-Fi antenna.** The ESP32 board has only a printed antenna. It was tested in the closed box and works, about -67 dBm at the latest reading. *Fix:* check again with the battery and board installed.

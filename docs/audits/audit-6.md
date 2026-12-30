@@ -43,10 +43,20 @@ The screw cannot move, but the board can. So the hole's place on the board decid
 | Power, fault and strobe simulations | Run again, all fine |
 | Compared with draft 3, item by item | H7 is new. Of the small ground holes, 3 are gone (2 beside H7, 1 of the spare ones at C125) and 2 moved by less than 1 mm. 2 part names moved, and the date line says DRAFT 3.1. Everything else is the same |
 
-The wiring was not rebuilt from the Gerbers alone this time, as audit 5 did.
+### The factory files alone
+
+The wiring was rebuilt from the Gerber copper and drill files, with a newly written script, and compared with the hand-written list.
+
+| Check | Result |
+|---|---|
+| Wiring | 96 nets, 452 pads, 437 plated holes. Nothing broken, nothing shorted. JP301's halves are joined on purpose |
+| Smallest gap between different nets | 0.20 mm |
+| Smallest hole, smallest gap between holes | 0.30 and 0.50 mm. The last one is right at JLCPCB's limit, as before |
+| Thinnest ring around a hole | 0.13 mm, only at U401's cooling holes, as before |
+| Copper to the board edge | 0.40 mm |
 
 ## Not solved
 
-1. **The paper check with H7 on the real screw spot.** It decides whether the antenna clears the hole. Do it before ordering.
+1. **The paper check with H7 on the real screw spot.** It decides whether the antenna clears the hole. Do it before ordering. Without a printer, copy [paper-test.svg](../paper-test.svg) by hand. A hand drawing is only good to about 1 mm, so less than 2 mm of space around the antenna counts as not settled.
 2. The screw: its thickness, its length and what it holds on to.
 3. The opening behind the bottom left corner, where a stick-on standoff may not hold.

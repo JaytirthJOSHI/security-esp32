@@ -5,7 +5,7 @@ For the day you order. Work from top to bottom and stop if a step fails.
 ## Before you open JLCPCB
 
 - [ ] **Paper check.** Print [board-1to1.pdf](board-1to1.pdf) at "Actual size". Its two lines must be exactly 100 mm. Lay the real ESP32, radio and a plugged-in USB cable on it. **A board that does not fit cannot be fixed after ordering.**
-- [ ] The box has a flat 100 x 100 mm spot, with about 45 mm of depth above it.
+- [ ] The box has a flat 100 x 100 mm spot, with about 49 mm of depth above it, 12 mm standoffs included.
 - [ ] Look at the lid-closed test. If Wi-Fi dropped, you need an ESP32 with a plug-on antenna. The board stays the same if it is also a 30-pin DevKit with the same pins.
 
 ## 1. Import into EasyEDA

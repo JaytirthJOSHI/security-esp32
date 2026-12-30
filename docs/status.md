@@ -72,6 +72,7 @@ Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 1
 - 30-pin ESP32 "DevKit V1" board and a CC1101 module with a screw-on antenna, both in sockets.
 - The real box uses other radio pins than this board: CSN 5, GDO0 4, GDO2 21. SCK 18, MISO 19 and MOSI 23 are the same.
 - The antenna goes out through the hole in the right wall. Power comes in from the left.
+- Box measurements so far are the owner's estimates, in the [measuring checklist](measuring-checklist.md). **How the board is held is not settled:** the screw spots in the box do not line up with the board's holes. The board stays as it is.
 - The real box used to have its lid **open**. It has been closed since the evening of 2026-12-29, for the test above.
 - **Not confirmed:** the ESP32's corner pins. With the antenna up they should read EN top left, D23 top right, VIN bottom left, 3V3 bottom right.
 

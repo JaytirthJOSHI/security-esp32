@@ -60,13 +60,16 @@ So the program from the real box needs its pin numbers changed.
 
 ## Antennas and box layout
 
-A closed metal box weakens both radios. The box already has a hole in the right wall, about 22 mm by eye.
+A closed metal box weakens both radios. The box already has a hole in the right wall, about 25 mm across (owner's estimate).
 
 ![Box layout](box-layout.svg)
 
 **345 MHz (sensors).** The radio plugs into the right edge of the board with its screw connector pointing right. The antenna from the 24 h test screws on from outside, through the side hole. No drilling, cable or adapter.
 
-- The hole looks about 60 mm above the box floor and 20 mm from the back wall. The board's bottom edge then sits about 46 mm above the box floor. The radio on 8 mm standoffs ends up about 18 mm from the back wall, so it should line up. Measure before layout.
+- Owner's estimates, 2026-12-30: the middle of the hole is about 65 mm above the box floor and 25 mm from the back wall. The board's bottom edge then sits about **50 mm** above the box floor.
+- Use **12 mm standoffs**, not 8 mm. The radio then ends up about 22 mm from the back wall, near the middle of the hole, and there is more room for the wires behind the board. The box is metal, so the board must never touch the back wall.
+- With the real radio on a 100 x 100 mm sheet of paper in the box, its connector points out through the hole. The owner measured the first pin 11 mm from the bottom edge and 28 to 29 mm from the right edge. On the board, the pin nearest that corner is at 11.7 and 28.5 mm. The radio itself has not been laid on the real 1:1 print yet.
+- One screw does not hold the board: screwing the antenna on would twist it. The screw spot the owner found also does not line up with a hole, see the [measuring checklist](measuring-checklist.md). Idea, not tried: a plastic plate on that screw spot, with the board on standoffs on the plate. Bump, plate and standoffs together should come to about 12 mm.
 - Hold the radio's connector still while screwing the antenna on, and support the radio so its socket does not carry the load.
 - Leave the right side of the box free. Turn the antenna upright if it has a hinge.
 - **Fallback:** keep the radio anywhere and use an SMA cable to an SMA female-to-female bulkhead adapter.

@@ -20,7 +20,7 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 |---|---|
 | Width | |
 | Height | |
-| Depth, back wall to closed lid | |
+| Depth, back wall to closed lid | about 90 (owner's estimate, 2026-12-30) |
 | Depth at the shallowest spot (lock, hinge, lid lip) | |
 | Metal thickness | |
 
@@ -30,11 +30,16 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 ## 2. Mounting the board
 
 - [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
+  - Screw spot the owner wants to use: about **110 mm from the right wall, 105 mm above the box floor** (owner's estimate, 2026-12-30)
+  - **It cannot go through draft 3.** It lands at or just inside the board's left edge, about 55 mm up, where the 5 V converter is (C115, C116, L111)
+  - Another screw sits just below the board's bottom right corner. It misses the board's hole by about 1 cm. What it holds is not known
+- [ ] How far the screw spot's raised bump stands out from the back wall: ______ mm
+- [ ] Opening in the back wall, behind the board's bottom left corner: how far up and how far right it goes: ______ mm. A stick-on standoff has nothing to hold on to there
 - [ ] Hole or screw size: ______
 - [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its right edge near the right wall)
 - [ ] Clearance above that area with the lid shut: ______ mm
 
-The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is about 18 mm.
+The board needs about **49 mm**: 12 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is about 18 mm.
 
 ## 3. Battery
 
@@ -54,7 +59,9 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] Adapter: 19 to 20 V **DC**, 2 A. Its two bare wires go into the DC IN screws, so the plug gets cut off. Measure which wire is + first: ______
 - [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
 - [ ] Free space to the **right** of the box, for that antenna: ______ mm
-- [ ] Hole in the **right** wall: diameter ______ mm, its middle to the box floor ______ mm, its middle to the back wall ______ mm
+- [ ] Hole in the **right** wall. Owner's estimates, 2026-12-30, check with a ruler: diameter about **25 mm**, its middle about **65 mm** above the box floor and about **25 mm** from the back wall (65 mm from the front edge)
+- [ ] That hole's edge is jagged. File it smooth or line it, with the electronics out of the box
+- [ ] Bare wire ends in the box: cap each one separately, and check that the old panel's transformer is unplugged
 - [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
 - [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
 - [ ] What is the box mounted on: drywall, wood, brick or metal? ______
@@ -67,7 +74,7 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] ESP32 board: the names printed next to the pins match sheet 3, on both sides: ______
 - [ ] ESP32 board: gap between the two pin rows, centre to centre: ______ mm (25.4 expected)
 - [ ] ESP32 board: length ______ width ______ mm (52 x 29 expected)
-- [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
+- [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: a short edge, opposite the pins (seen in a photo)
 - [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
 - [ ] CC1101: the farthest sensor still comes through with the radio in the closed box: ______
 - [x] Siren: Ademco, terminals GND, #2 and #1, two wires used. Looks like a WAVE-2, not confirmed by a label

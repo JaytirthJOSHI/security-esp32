@@ -52,6 +52,15 @@ def set_text(t, h, x, y, turn):
     t.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
 
 
+# C101's own + sits right beside "- BATT +" and makes it read wrong. Move it to the capacitor's other side.
+moved = 0
+for g in b.FindFootprintByReference('C101').GraphicalItems():
+    r = rect(g)
+    if g.GetLayer() == SILK and r[0] > 39 and r[3] < 13.2 and r[2] - r[0] < 1.6:
+        g.Move(pcbnew.VECTOR2I(mm(-7.7), mm(0.4)))
+        moved += 1
+assert moved == 2, moved
+
 # anything printed may not sit on: bare metal, other printing, or the board edge
 taken, bodies = [], {}
 for f in b.GetFootprints():

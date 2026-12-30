@@ -25,7 +25,7 @@ The adapter is always at a higher voltage than the battery, so the battery rests
 - **After a cutoff the board restarts by itself when wall power returns.**
 - **Load test:** the ESP32 stops the charger, puts a 50 ohm load on the battery, and watches the voltage. Near zero means missing. Below about 11.8 V means weak.
 
-**3. ESP32, radio, inputs.** Sockets for a 30-pin ESP32 "DevKit V1" board (15 pins per side) and the CC1101 module, Lid tamper, one spare protected input and a status LED.
+**3. ESP32, radio, inputs.** Sockets for a 30-pin ESP32 "DevKit V1" board (15 pins per side) and the CC1101 module. Lid tamper, one spare protected input and a status LED.
 
 | Radio pin | This board and `breadboard-esp32.yaml` | The real box, and the 24 h test |
 |---|---|---|
@@ -40,7 +40,7 @@ So the program from the real box needs its pin numbers changed.
 
 **5. Extras, new in draft 3.**
 - **Automatic reset (TPL5010).** The ESP32 must pulse GPIO12 at least every 3 minutes. If it stops, it is reset 4 to 8 minutes after its last pulse. It only pulls the reset line down, like the reset button and the USB circuit, so they cannot fight. Cut JP301 to turn it off for bench work.
-- **Strobe or second siren.** 10.6 V, up to 0.5 A, switched by GPIO5. **Low means on.** It stays off at start-up, in reset, and with no ESP32 board. It may have **at most 220 uF of capacitors inside**, or it can stop the siren too.
+- **Strobe or second siren.** 10.6 V, up to 0.5 A, switched by GPIO5. **Low means on.** It stays off at start-up, in reset, and with no ESP32 board. It may have **at most 220 uF of capacitors inside**, or it can stop the siren too. Nothing will be connected to it for now.
 - **Expansion header, 14 pins:** 3V3, 5V, I2C, SPI, GPIO15, GPIO25, three GND, and VSYS through its own 0.75 A fuse. **VSYS is not 12 V:** about 19 V on wall power, 10 to 14 V on battery. Whatever uses it needs its own converter rated for 25 V or more. Take at most 0.1 A from 3V3 and 0.5 A from 5V.
 
 ## Why these choices
@@ -73,7 +73,7 @@ A closed metal box weakens both radios. The box already has a hole in the right 
 
 **Power cable.** It comes in through the knockout in the **left** wall, away from the antenna, because the adapter's cable can carry noise. It runs over the battery to the top left of the board, where the power parts are. Fit a rubber grommet so the metal edge cannot cut it. The battery stands about 18 mm off the left wall to leave room.
 
-**2.4 GHz (Wi-Fi).** **Not proven.** The ESP32 board has only a printed antenna. It was tested in the closed box for only about 4 minutes. It stayed connected, at about -67 dBm at the last reading. The real box normally has its lid open. **A full night with the lid closed has not been done.** Around -70 dBm or better is fine.
+**2.4 GHz (Wi-Fi).** **Not proven.** The ESP32 board has only a printed antenna. A test with the lid closed has been running since the evening of 2026-12-29. So far Wi-Fi is about -67 dBm and all six sensors are heard. **The full night is not finished yet.** Around -70 dBm or better is fine.
 
 Keep the ESP32 facing forward, with no copper, wires or battery in front of or behind its antenna end. Check the signal again once the battery and board are in. If it drops below about -75 dBm:
 
@@ -123,7 +123,7 @@ A flat 7 Ah battery takes about 18 hours to charge.
 
 ## For the firmware, later
 
-- **Check in on GPIO12** at least every 3 minutes, and only when the alarm itself is working: radio answering, main loop running. A timer that always pulses defeats the purpose. A long update must also keep pulsing or finish in under 4 minutes.
+- **Check in on GPIO12** at least every 3 minutes, but only when the main loop **and** the radio are both really working. For example: the loop just ran, and the radio just answered a register read with the right value. **Never pulse it from a plain timer or interrupt.** Those can keep running when the rest has frozen, and then a half-frozen program never gets reset. A long update must also keep pulsing or finish in under 4 minutes.
 - **A reset turns the siren and strobe off.** Save the alarm state (armed, sounding, since when) and resume after a restart.
 - GPIO12 must be low at start-up. The board has a resistor for that. Do not turn on the pin's pull-up.
 - Strobe: GPIO5 **low** is on. Switch the siren on first, then the strobe.

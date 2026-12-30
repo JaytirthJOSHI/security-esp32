@@ -17,6 +17,15 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 
 **Do not order yet.**
 
+The pull request stays a draft until the paper print has been checked.
+
+## Owner's decisions, 2026-12-30
+
+- Dropping the second spare input and the barrel jack is fine.
+- No strobe will be connected for now. The output stays on the board.
+- The git history stays as it is.
+- Nothing gets ordered yet.
+
 ## What draft 3 changed
 
 - Q205, D101 and the parts around them, so a wrong battery connection no longer burns the board
@@ -29,15 +38,15 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 
 ## Before ordering
 
-1. **One night with the lid closed,** then check Wi-Fi and every sensor. Only about 4 minutes were tested so far.
+1. **One night with the lid closed,** then check Wi-Fi and every sensor. **Running, not finished.** The lid has been closed since the evening of 2026-12-29. So far Wi-Fi is about -67 dBm and all six sensors are heard.
 2. **Look at the siren's screws and label.** Notes disagree on whether red is on #1 or #2.
-3. **Print the board at 1:1** and lay the real ESP32, radio and connectors on it, with a USB cable plugged in.
+3. **Print [board-1to1.pdf](board-1to1.pdf)** at 100 %, check its 100 mm lines with a ruler, and lay the real ESP32, radio and connectors on it, with a USB cable plugged in.
 4. **Check every part's rotation** in JLCPCB's preview. `hardware/fab/jlcpcb-placement.csv` has corrections nobody has looked at yet. Q205 and Q207 are a guess: their big metal tab must sit on the big pad.
 5. **Get a new quote.** The old one is no longer valid.
 
 ## First power-up
 
-Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 10.6 V first. Then test, in this order: ESP32 board, battery, siren, siren and strobe together on wall power for a minute, shorted siren wire, adapter pulled with everything on.
+Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 10.6 V first. Then test, in this order: ESP32 board, battery, siren, shorted siren wire, adapter pulled with everything on. If a strobe is ever added, also run it together with the siren on wall power for a minute.
 
 ## Known, smaller problems
 
@@ -63,7 +72,7 @@ Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 1
 - 30-pin ESP32 "DevKit V1" board and a CC1101 module with a screw-on antenna, both in sockets.
 - The real box uses other radio pins than this board: CSN 5, GDO0 4, GDO2 21. SCK 18, MISO 19 and MOSI 23 are the same.
 - The antenna goes out through the hole in the right wall. Power comes in from the left.
-- The real box normally has its lid **open**. Wi-Fi with the lid closed was tested for about 4 minutes.
+- The real box used to have its lid **open**. It has been closed since the evening of 2026-12-29, for the test above.
 - **Not confirmed:** the ESP32's corner pins. With the antenna up they should read EN top left, D23 top right, VIN bottom left, 3V3 bottom right.
 
 ## Where things are
@@ -71,6 +80,7 @@ Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 1
 | Where | What |
 |---|---|
 | `hardware/alarm.kicad_pro` | The KiCad 9 project |
+| `docs/board-1to1.pdf` | The board at real size, for the paper check |
 | `hardware/fab/` | Parts list and the two JLCPCB upload files |
 | `hardware/sim/` | Simulations: power paths, battery faults, converters, strobe, heat |
 | `hardware/tools/` | Scripts that make the schematic, board and order files |

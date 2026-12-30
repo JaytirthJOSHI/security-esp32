@@ -14,6 +14,7 @@ Needs Docker, Python 3 and git. Do not run them while you have unsaved work open
 | Make the bare board | in `pcb/`, inside the `kc` container: `python3 mkboard.py placement.txt alarm` | |
 | Route it | `bash pcb/route.sh alarm 60 1` | the result used is saved as `pcb/alarm.ses`, so this can be skipped |
 | Finish it | `sh finish.sh alarm` | about 1 minute. Ground copper, labels, rule check, PDF, all files in `hardware/fab/` |
+| Make the real-size print | `sh print.sh` | writes `docs/board-1to1.pdf` |
 | Make the EasyEDA version | `sh easyeda.sh` | about 1 minute. Ends by comparing all three versions: 0 differences |
 
 - `gen/parts.py` holds every part number. `gen/sheets.py` holds the circuit.

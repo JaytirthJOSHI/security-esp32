@@ -48,7 +48,7 @@
 <circle cx="713.2" cy="609.6" r="4" fill="#52606d"/>
 <line x1="543" y1="590" x2="543" y2="780" stroke="#52606d" stroke-width="1.5" />
 <circle cx="543" cy="590" r="4" fill="#52606d"/>
-<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Wi-Fi was tried with the lid shut for only about 4 minutes. A full night is not done. If the signal is weak,</text>
+<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">A full night with the lid shut is still being tested. So far Wi-Fi is about -67 dBm. If it gets weak,</text>
 <text x="143" y="822" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">use an ESP32 board with a plug-on antenna. The printed one (orange) sits just above the knockout, not in front of it.</text>
 <text x="1080" y="44" font-size="26" text-anchor="start" fill="#1f2933" font-weight="700">Close-up from above, cut through</text>
 <text x="1080" y="72" font-size="16" text-anchor="start" fill="#52606d" font-weight="400">Sizes are estimates. Measure with the real radio.</text>

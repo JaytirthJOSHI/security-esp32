@@ -18,6 +18,7 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 |---|---|
 | [docs/status.md](docs/status.md) | **Start here:** what is done, what blocks the order, what to audit next |
 | [docs/schematic.pdf](docs/schematic.pdf) | All sheets, no KiCad needed |
+| [docs/board-1to1.pdf](docs/board-1to1.pdf) | The board at real size. Print at 100 % and lay the real parts on it |
 | [docs/design-notes.md](docs/design-notes.md) | How it works, runtime table, antennas, what is unverified |
 | [docs/cost.md](docs/cost.md) | What it costs and what to buy |
 | [docs/measuring-checklist.md](docs/measuring-checklist.md) | What to check and measure before ordering |

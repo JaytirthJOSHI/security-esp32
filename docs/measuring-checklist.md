@@ -10,9 +10,9 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 
 ## 0. Must do before ordering
 
-- [ ] **One night with the lid closed.** In the morning, check that Wi-Fi stayed up and every sensor came through. If Wi-Fi is bad, plan for an ESP32 with an external antenna.
+- [ ] **One night with the lid closed.** Started in the evening of 2026-12-29, not finished. So far: about -67 dBm, all six sensors heard. In the morning, check that Wi-Fi stayed up and every sensor came through. If Wi-Fi is bad, plan for an ESP32 with an external antenna.
 - [ ] **Siren:** look at its screw terminals and its label. Red wire is on #1 or #2? ______ Volts ______ Amps ______
-- [ ] **Print the board at 1:1** (100 x 100 mm) and lay the real ESP32, radio and connectors on it, **with a USB cable plugged in**. The plug passes just above the radio.
+- [ ] **Print [board-1to1.pdf](board-1to1.pdf)** at "Actual size" and check that its two lines are exactly 100 mm. Then lay the real ESP32, radio and connectors on it, **with a USB cable plugged in**. The plug passes just above the radio.
 
 ## 1. The box
 
@@ -58,7 +58,7 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
 - [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
 - [ ] What is the box mounted on: drywall, wood, brick or metal? ______
-- [ ] Wi-Fi with the lid shut: only about 4 minutes tested, about -67 dBm. A full night is **not done**
+- [ ] Wi-Fi with the lid shut: about -67 dBm so far. The full night is **not finished**
 - [ ] Wi-Fi with the battery in the box and the lid shut: ______ dBm (-70 or better is good)
 
 ## 5. The parts you already have

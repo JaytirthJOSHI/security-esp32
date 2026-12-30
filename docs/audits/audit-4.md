@@ -65,7 +65,7 @@ D206 is the hottest part. It only matters in an alarm during a power cut.
 | Check | Result |
 |---|---|
 | KiCad rule check | 0 errors, 0 unconnected, 0 differences from the schematic |
-| Warnings | 8, all "footprint differs from library": two parts changed on purpose (screw terminals, amplifier cooling holes) |
+| Warnings | 9, all "footprint differs from library": changed on purpose (screw terminals, amplifier cooling holes, C101's printed +) |
 | Wiring against a hand-written list | 96 nets, 0 differences |
 | Voltage lost in the copper, full load | under 90 mV everywhere |
 | Charger current error from the wiring | about 1 % |

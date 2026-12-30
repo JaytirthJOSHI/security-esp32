@@ -57,10 +57,12 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 
 ## 5. The parts you already have
 
-- [ ] ESP32 board: name printed on it ______, pins **per side** ______ (19 fits, 15 does not)
-- [ ] ESP32 board: gap between the two pin rows, centre to centre: ______ mm
-- [ ] ESP32 board: length ______ width ______ mm
+- [x] ESP32 board: 15 pins per side, which fits
+- [ ] ESP32 board: the names printed next to the pins match sheet 3, on both sides: ______
+- [ ] ESP32 board: gap between the two pin rows, centre to centre: ______ mm (25.4 expected)
+- [ ] ESP32 board: length ______ width ______ mm (52 x 29 expected)
 - [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
 - [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
+- [ ] CC1101: the farthest sensor still comes through with the radio in the closed box: ______
 - [ ] Siren label: volts ______ amps ______, two wires or more? ______
 - [ ] Speaker label: ohms ______ watts ______

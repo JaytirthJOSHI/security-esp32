@@ -25,7 +25,7 @@ The adapter is always at a higher voltage than the battery, so the battery rests
 - **After a cutoff the board restarts by itself when wall power returns.**
 - **Load test:** the ESP32 stops the charger, puts a 50 ohm load on the battery, and watches the voltage. Near zero means missing. Below about 11.8 V means weak.
 
-**3. ESP32, radio, inputs.** Sockets for a 38-pin ESP32 board and the CC1101 module, using the same radio pins as the breadboard test. Lid tamper, two spare protected inputs, a status LED and a small expansion header.
+**3. ESP32, radio, inputs.** Sockets for a 30-pin ESP32 "DevKit V1" board (15 pins per side) and the CC1101 module, using the same radio pins as the breadboard test. Lid tamper, two spare protected inputs, a status LED and a small expansion header.
 
 **4. Siren and speaker.** The siren gets power only while the ESP32 actively asks for it. The speaker amplifier (TAS5805M) takes digital sound from the ESP32, and ESPHome has a driver for it.
 
@@ -119,14 +119,15 @@ A flat 7 Ah battery takes about 18 hours to charge.
 | TAS5805M | All 28 pins and the pad, supply range, address resistor, capacitors, bead filter |
 | CJ431 | Pin order: 1 reference, 2 cathode, 3 anode. **TI's TL431 has 1 and 2 swapped.** |
 | AO3401A | Voltage and gate limits |
-| ESP32-DevKitC V4 | Both 19-pin rows, and which pins float or pull at reset |
+| ESP32 chip | Which pins float or pull at reset |
 
 ## Not verified
 
-1. **Your ESP32 board.** The sockets follow Espressif's 38-pin DevKitC V4. A 30-pin board does not fit, and copies can differ. The gap between the rows must be measured.
+1. **Your ESP32 board.** The sockets follow the seller's photo of the 30-pin board, 15 pins per side. A 38-pin board does not fit. Compare the names printed on the real board with sheet 3. The gap between the rows should be 25.4 mm, worked out from the photo, and must be measured. The 24 mm in the seller's picture is between the mounting holes, not the pins.
 2. **Siren and speaker labels.**
 3. **Shorted siren wire.** On paper the converter protects itself and the ESP32 keeps running. Test it on the bench.
 4. **Footprints** exist and have the right pads, but the screw terminals, DC jack, resettable fuses and sockets have not been compared with the exact parts.
 5. **Other small parts** (diodes, transistors, inductors, capacitors) were picked from JLCPCB listings.
-6. **Radio noise** from the converters, a few centimetres from a 345 MHz receiver. Layout matters here.
-7. **The power and runtime tables.** Nothing was measured.
+6. **Radio range.** The CC1101 chip covers 300 to 348 MHz, but the seller rates this module for 387 to 464 MHz, so it is probably tuned for 433 MHz. It received 345 MHz sensors in the 24 h test, but with less range than a 345 MHz module could have. Check the farthest sensor with the radio in the closed box.
+7. **Radio noise** from the converters, a few centimetres from a 345 MHz receiver. Layout matters here.
+8. **The power and runtime tables.** Nothing was measured.

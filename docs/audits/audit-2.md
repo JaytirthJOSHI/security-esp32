@@ -32,7 +32,7 @@ A clean ERC does not mean the circuit works.
 
 ## Open problems
 
-**H1. High. ESP32 board not identified.** Sheet 3. The sockets fit one 38-pin layout only. *Fix:* count the pins, compare the printed names with sheet 3, and measure the row gap.
+**H1. Was high, now medium. ESP32 board.** Sheet 3. The board has 15 pins per side, so the first 19-pin sockets would not have fitted. They are now 15-pin sockets in the order shown in the seller's photo. *Fix:* compare the names printed on the real board with sheet 3, and measure the row gap.
 
 **H2. Was high, now low. Wi-Fi antenna.** The ESP32 board has only a printed antenna. It was tested in the closed box and works, about -67 dBm at the latest reading. *Fix:* check again with the battery and board installed.
 

@@ -31,7 +31,9 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 
 - [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
   - Screw spot the owner wants to use: about **110 mm from the right wall, 105 mm above the box floor** (owner's estimate, 2026-12-30)
-  - **It cannot go through draft 3.** It lands at or just inside the board's left edge, about 55 mm up, where the 5 V converter is (C115, C116, L111)
+  - Measured against the board instead: about **10 mm from its left edge and 35 to 39 mm from its top edge**. The two estimates disagree by about 1 cm sideways and 8 mm in height
+  - **Draft 3 has no hole there.** At 10 mm and 37 mm an M3 hole would just fit between C121 and L111, but the VSYS track crosses it and would have to move. There is well under 1 mm to spare up or down
+  - [ ] To settle it: lay the cut-out 1:1 print in the box with the real radio on it and the antenna through the hole, then push a pin through the paper at the middle of the screw spot. From the left edge ______ mm, from the top edge ______ mm, screw thickness ______ mm
   - Another screw sits just below the board's bottom right corner. It misses the board's hole by about 1 cm. What it holds is not known
 - [ ] How far the screw spot's raised bump stands out from the back wall: ______ mm
 - [ ] Opening in the back wall, behind the board's bottom left corner: how far up and how far right it goes: ______ mm. A stick-on standoff has nothing to hold on to there

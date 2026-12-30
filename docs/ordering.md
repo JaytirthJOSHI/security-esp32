@@ -20,15 +20,17 @@ These do not change the board, but settle them before you use it:
 - [ ] Which siren screw the red wire is on.
 - [ ] An adapter of **19 to 20 V DC**, 2 A or more. The 24 V, 2 A one that was looked at must not be used.
 
-## 1. Upload to JLCPCB
+## 1. Import into EasyEDA
 
-The owner chose on 2026-12-30 to upload straight to JLCPCB instead of going through EasyEDA.
+The order has to go through EasyEDA, because the coupon asks for a project made there.
 
-- [ ] Upload `hardware/fab/alarm-gerbers.zip` on JLCPCB's quote page. Leave it zipped.
-- [ ] The preview shows a 100 x 100 mm board with 2 layers. It says DRAFT 3.1 and has the owl, all labels, 7 screw terminals and the hole H7 near the left edge.
-- [ ] **The coupon may not work this way.** Its rules ask for an EasyEDA project. Look at the cart before paying.
+- [ ] In EasyEDA Pro, import `hardware/easyeda/alarm-easyeda.zip` as a KiCad project, as a **new** project, and save it online. Do not use the project from before 2026-12-30's fix.
+- [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
+- [ ] Run its rule check (DRC). The first import gave 20 messages. 19 of them are fixed in the file, but the new file has not been checked in EasyEDA yet.
+- [ ] If "PCB and schematic netlist does not match" shows up, open "Import Changes" and look at the list. **Do not press Apply** before the difference is explained. Its cause is not known.
+- [ ] Order from inside EasyEDA, so that the coupon counts.
 
-EasyEDA did open `hardware/easyeda/alarm-easyeda.zip`, but its rule check listed 20 messages: 17 about spacing against its own rules, 2 about JP301, which is joined on purpose, and 1 netlist difference that nobody has looked into. Do not order from that project before that one is explained.
+`hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly instead, but then the coupon may not work.
 
 ## 2. Board settings
 
@@ -42,7 +44,7 @@ EasyEDA did open `hardware/easyeda/alarm-easyeda.zip`, but its rule check listed
 ## 3. Assembly
 
 - [ ] Top side, 2 boards, "Confirm parts placement" on.
-- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use lists from any other tool.
+- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use the lists EasyEDA makes. If the parts sit beside their pads in the preview, stop: the two files then count from different corners.
 - [ ] 51 kinds and 155 parts are found, and none is swapped for something else.
 
 ## 4. Check every direction

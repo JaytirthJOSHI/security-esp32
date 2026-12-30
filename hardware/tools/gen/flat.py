@@ -16,6 +16,8 @@ for s,(dx,dy) in zip(sh,OFF):
         elif i[0]=='box': i[1]+=dx;i[3]+=dx;i[2]+=dy;i[4]+=dy
         else: i[1]+=dx;i[2]+=dy
         m.items.append(tuple(i))
+# JP301 is joined on the board. EasyEDA calls two joined nets an error, so here it is one net, wired across
+P={c.ref:c for c in m.syms}; m.wires.append((P['JP301'].p['1'],P['JP301'].p['2']))
 # names for nets that have none
 if len(sys.argv)>2:
     import json

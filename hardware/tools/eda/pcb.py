@@ -1,6 +1,6 @@
 import pcbnew,sys,re; sys.path.insert(0,'../pcb'); from net import load
 C,N=load('net.net'); mm=pcbnew.FromMM; pn={(r,p):n for n,l in N.items() if not n.startswith('unconn') for r,p in l}
-b=pcbnew.LoadBoard('../full/alarm.kicad_pcb'); ren={}
+b=pcbnew.LoadBoard('../../alarm.kicad_pcb'); ren={}
 for f in b.GetFootprints():
     for p in f.Pads():
         n=pn.get((f.GetReference(),p.GetNumber())); o=p.GetNetname()

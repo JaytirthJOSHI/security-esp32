@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "a2d1f114-5190-505c-8162-85aa641a9087")
 	(paper "A3")
-	(title_block (title "4. Siren output and speaker amplifier") (date "2026-12-30") (rev "draft 2") (company "Alarm Rescue Board") (comment 1 "Draft: not built or tested. See docs/design-notes.md for unverified items."))
+	(title_block (title "4. Siren output and speaker amplifier") (date "2026-12-30") (rev "draft 3") (company "Alarm Rescue Board") (comment 1 "Draft: not built or tested. See docs/design-notes.md for unverified items."))
 	(lib_symbols
 		(symbol "power:+12V"
 			(power)

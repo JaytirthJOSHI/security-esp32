@@ -1,5 +1,5 @@
-import pcbnew,math
-b=pcbnew.LoadBoard('../full/alarm.kicad_pcb'); mm=pcbnew.FromMM; T=pcbnew.ToMM; V=lambda x,y:pcbnew.VECTOR2I(mm(x),mm(y)); gn=b.FindNet('GND')
+import pcbnew,math,sys
+b=pcbnew.LoadBoard(sys.argv[1]); mm=pcbnew.FromMM; T=pcbnew.ToMM; V=lambda x,y:pcbnew.VECTOR2I(mm(x),mm(y)); gn=b.FindNet('GND')
 pads=[]
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -8,7 +8,7 @@ def segd(x,y,t):
     a,e=t.GetStart(),t.GetEnd(); ax,ay,ex,ey=map(T,(a.x,a.y,e.x,e.y)); d=(ex-ax)**2+(ey-ay)**2; u=0 if d==0 else max(0,min(1,((x-ax)*(ex-ax)+(y-ay)*(ey-ay))/d))
     return math.hypot(x-ax-u*(ex-ax),y-ay-u*(ey-ay))
 def tw(t): return T(t.GetWidth(pcbnew.F_Cu) if t.GetClass()=='PCB_VIA' else t.GetWidth())/2
-KO=[(0,59,10.5,93)]+[(x-4.6,y-4.6,x+4.6,y+4.6) for x in(4,96) for y in(4,96)]
+KO=[(0,51,10.5,85)]+[(x-4.6,y-4.6,x+4.6,y+4.6) for x in(4,96) for y in(4,96)]
 def free(x,y,r,layerF=False,own=None):
     if not(1.2<x<98.8 and 1.2<y<98.8) or any(a<x<c and q<y<d for a,q,c,d in KO): return False
     for x0,y0,x1,y1,n,p in pads:
@@ -38,7 +38,7 @@ for x0,y0,x1,y1,n,p in list(pads):
         t=pcbnew.PCB_TRACK(b); t.SetStart(V(cx,cy)); t.SetEnd(V(x,y)); t.SetWidth(mm(.4)); t.SetLayer(pcbnew.F_Cu); t.SetNet(gn); b.Add(t); have+=1; add+=1
     if have==0: miss.append((r,p.GetNumber()))
 print('ground vias added',add,'pads with none close',miss)
-m=.35; ko=[(.3,64.6,9.3,86),(.3,60,6,92)]+[(x-3.7,y-3.7,x+3.7,y+3.7) for x in(4,96) for y in(4,96)]
+m=.35; ko=[(.3,56.6,9.3,78),(.3,52,6,84)]+[(x-3.7,y-3.7,x+3.7,y+3.7) for x in(4,96) for y in(4,96)]
 def ps(r):
     s=pcbnew.SHAPE_POLY_SET(); s.NewOutline()
     for x,y in((r[0],r[1]),(r[2],r[1]),(r[2],r[3]),(r[0],r[3])): s.Append(mm(x),mm(y))
@@ -48,8 +48,19 @@ for z in b.Zones():
     z.SetLocalClearance(mm(.31)); o=ps((.4,.4,99.6,99.6))
     for a,q,c,d in ko: o.BooleanSubtract(ps((a-m if a>1 else -1,q-m if q>1 else -1,c+m if c<99 else 101,d+m if d<99 else 101)))
     assert o.OutlineCount()==1,o.OutlineCount(); c=o.Outline(0); pts=[(c.CPoint(i).x,c.CPoint(i).y) for i in range(c.PointCount())]; w=z.Outline(); w.RemoveAllContours(); w.NewOutline(); [w.Append(int(x),int(y)) for x,y in pts]
-for r,p in(('C401','2'),('J303','1')):
+# joints that sit in a corner of the copper: solid instead of spokes
+for r,p in(('C401','2'),('J303','1'),('J302','14'),('J301','14'),('C301','2')):
     for q in b.FindFootprintByReference(r).Pads():
         if q.GetNumber()==p: q.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
-pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard('../full/new.kicad_pcb',b)
+# the router leaves a few slivers under 0.2 mm
+for t in b.GetTracks():
+    if t.GetClass()=='PCB_TRACK' and T(t.GetWidth())<.2: t.SetWidth(mm(.2))
+fill=pcbnew.ZONE_FILLER(b); fill.Fill(b.Zones())
+# a ground via that reaches only one of the copper areas is no use
+def reach(t):
+    return sum(z.HitTestFilledArea(l,t.GetPosition(),mm(.35)) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname()=='GND' for l in(pcbnew.F_Cu,pcbnew.B_Cu) if z.IsOnLayer(l))
+ends={(e.x,e.y) for t in b.GetTracks() if t.GetClass()=='PCB_TRACK' for e in(t.GetStart(),t.GetEnd())}
+lost=[t for t in b.GetTracks() if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND' and (t.GetPosition().x,t.GetPosition().y) not in ends and reach(t)<2]
+for t in lost: b.Delete(t)
+print('vias removed',len(lost)); fill.Fill(b.Zones()); pcbnew.SaveBoard(sys.argv[2],b)
 print('saved',flush=True)

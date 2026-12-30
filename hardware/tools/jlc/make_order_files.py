@@ -1,4 +1,4 @@
-"""Make JLCPCB's parts list and placement file from the finished board.
+"""Make JLCPCB's parts list and placement file, and our own parts list, from the finished board.
 
 Run inside KiCad's Python: python3 make_order_files.py alarm.kicad_pcb netlist.net OUT_DIR
 """
@@ -7,9 +7,10 @@ import pcbnew
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pcb'))
 from net import load
 
-# JLCPCB counts rotation differently from KiCad for these. Read off its preview of
-# draft 4 on 2026-12-30. The corrected file has NOT been seen in the preview yet.
-TURN = [(('SOT-23', 'TSOT-23', 'D_DO-15'), 180), (('SOIC-8', 'TSSOP-28'), 270), (('PinSocket', 'PinHeader'), 90)]
+# JLCPCB counts rotation differently from KiCad for these. Read off its preview on 2026-12-30.
+# The corrected file has NOT been seen in the preview yet. TO-252 (Q205, Q207) was not in that preview:
+# its 180 is a guess from SOT-23, which is drawn the same way round. Check it first.
+TURN = [(('SOT-23', 'TSOT-23', 'D_DO-15', 'TO-252'), 180), (('SOIC-8', 'TSSOP-28'), 270), (('PinSocket', 'PinHeader'), 90)]
 key = lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r)))
 board, netlist, out = sys.argv[1:4]
 parts, _ = load(netlist)
@@ -43,4 +44,13 @@ with open(os.path.join(out, 'jlcpcb-placement.csv'), 'w', newline='') as f:
         turn = next((a for names, a in TURN if fps[r].startswith(names)), 0)
         x, y, side, rot = pos[r]
         w.writerow([r, f'{x}mm', f'{y}mm', side, (rot + turn) % 360])
+ours = collections.defaultdict(list)
+for ref, c in parts.items():
+    if c['fields'].get('LCSC'):
+        ours[(c['value'], c['fields'].get('MPN', ''), c['fields']['LCSC'], c['fields'].get('Assembly', ''), c['fp'])].append(ref)
+with open(os.path.join(out, 'bom.csv'), 'w', newline='') as f:
+    w = csv.writer(f, lineterminator='\n', quoting=csv.QUOTE_ALL)
+    w.writerow(['Refs', 'Qty', 'Value', 'MPN', 'LCSC', 'Assembly', 'Footprint'])
+    for k, refs in sorted(ours.items(), key=lambda t: key(min(t[1], key=key))):
+        w.writerow([','.join(sorted(refs, key=key)), len(refs), *k])
 print(len(groups), 'kinds,', len(fps), 'parts, left out:', ' '.join(sorted(left_out, key=key)))

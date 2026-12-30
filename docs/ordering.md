@@ -51,7 +51,7 @@ The order has to go through EasyEDA, because the coupon asks for a project made 
 
 Put JLCPCB's preview next to [part-directions.png](part-directions.png).
 
-The first preview, on 2026-12-30, showed D101 backwards and Q205 and Q207 0.8 mm off their pads. The placement file is corrected, but the new one has not been seen in the preview yet.
+The first preview, on 2026-12-30, showed D101 backwards and Q205 and Q207 0.8 mm off their pads. The placement file is corrected, and a second preview the same day showed all three right. R212 and R225 are drawn with legs that miss their holes; real legs are bent to fit.
 
 - [ ] **D101 first.** The stripe must be at the end marked K, next to C101. Backwards, it shorts the 19 V input.
 - [ ] **Q205 and Q207.** The big metal tab must cover the big pad, and both legs must lie on their small pads.

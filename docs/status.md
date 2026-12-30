@@ -41,7 +41,7 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 1. **One night with the lid closed,** then check Wi-Fi and every sensor. **Running, not finished.** The lid has been closed since the evening of 2026-12-29. So far Wi-Fi is about -67 dBm and all six sensors are heard.
 2. **Look at the siren's screws and label.** Notes disagree on whether red is on #1 or #2.
 3. **Print [board-1to1.pdf](board-1to1.pdf)** at 100 %, check its 100 mm lines with a ruler, and lay the real ESP32, radio and connectors on it, with a USB cable plugged in.
-4. **Check every part's rotation** in JLCPCB's preview against [part-directions.png](part-directions.png). The preview on 2026-12-30 showed D101 backwards and Q205 and Q207 0.8 mm off their pads. `hardware/fab/jlcpcb-placement.csv` is corrected, but the new file has not been seen in the preview yet. Everything else looked right.
+4. **Check every part's rotation** in JLCPCB's preview against [part-directions.png](part-directions.png). The preview on 2026-12-30 showed D101 backwards and Q205 and Q207 0.8 mm off their pads. `hardware/fab/jlcpcb-placement.csv` is corrected, and a second preview the same day showed every part the right way round. Look again at the DFM result after ordering.
 5. **Get a new quote.** The old one is no longer valid.
 
 ## First power-up

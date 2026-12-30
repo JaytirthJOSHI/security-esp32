@@ -7,7 +7,7 @@ import pcbnew
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pcb'))
 from net import load
 
-# JLCPCB counts rotation differently from KiCad for these. Read off its previews on 2026-12-30.
+# JLCPCB counts rotation differently from KiCad for these. Read off its previews on 2026-12-30, and the result was seen there too.
 # D_DO-15 (D101) must NOT be turned: with 180 the preview showed its stripe on the GND side.
 TURN = [(('SOT-23', 'TSOT-23', 'TO-252'), 180), (('SOIC-8', 'TSSOP-28'), 270), (('PinSocket', 'PinHeader'), 90)]
 # JLCPCB places these by the middle of the pads. KiCad's own middle point is 0.84 mm nearer the tab.

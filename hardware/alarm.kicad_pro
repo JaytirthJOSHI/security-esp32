@@ -230,7 +230,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "r1.kicad_pro",
+    "filename": "b4.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -383,7 +383,15 @@
         "pattern": "/sound/SIREN_OUT"
       },
       {
-        "netclass": "Medium",
+        "netclass": "Power",
+        "pattern": "/extras/STROBE_OUT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/extras/VSYS_FUSED"
+      },
+      {
+        "netclass": "Power",
         "pattern": "+10V6"
       },
       {

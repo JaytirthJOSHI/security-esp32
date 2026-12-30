@@ -102,7 +102,7 @@ class Sheet:
     def dump(s,root,rootid,npages,date):
         mm=lambda v:f'{v*U:.4f}'.rstrip('0').rstrip('.')
         o=['(kicad_sch','\t(version 20250114)','\t(generator "eeschema")','\t(generator_version "9.0")',f'\t(uuid "{s.id}")',f'\t(paper "{s.paper}")',
-         f'\t(title_block (title {q(s.title)}) (date "{date}") (rev "draft 2") (company "Alarm Rescue Board") (comment 1 "Draft: not built or tested. See docs/design-notes.md for unverified items."))','\t(lib_symbols']
+         f'\t(title_block (title {q(s.title)}) (date "{date}") (rev "draft 3") (company "Alarm Rescue Board") (comment 1 "Draft: not built or tested. See docs/design-notes.md for unverified items."))','\t(lib_symbols']
         for l in s.used: o.append('\t\t'+ser(libsym(l),3))
         o.append('\t)')
         for x,y in sorted(s.junctions()): o.append(f'\t(junction (at {mm(x)} {mm(y)}) (diameter 0) (color 0 0 0 0) (uuid "{uid(s.name,"j",x,y)}"))')

@@ -18,3 +18,11 @@ __pycache__/
 hardware/tools/symbols/
 hardware/tools/out/
 hardware/tools/pcb/fr/
+hardware/tools/eda/*
+!hardware/tools/eda/*.py
+hardware/tools/pcb/*.kicad_*
+hardware/tools/pcb/*.dsn
+hardware/tools/pcb/*.log
+hardware/tools/pcb/*.drc.json
+hardware/tools/pcb/geom.txt
+hardware/tools/pcb/place[0-9]*.txt

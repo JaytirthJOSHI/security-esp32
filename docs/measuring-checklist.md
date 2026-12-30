@@ -1,12 +1,18 @@
 # Measuring checklist: the metal box
 
-Do this before any PCB layout. Box known so far: metal, about 11 x 11 in (280 x 280 mm), indoors, with vent holes.
+Do this before ordering. Box known so far: metal, about 11 x 11 in (280 x 280 mm), indoors, with vent holes.
 
 **Safety:** nothing plugged in, no battery connected, while you measure.
 
 **Do not post photos that show an address, a serial number, a sensor ID or a code. This repo is public.**
 
 The planned layout is in [box-layout.svg](box-layout.svg).
+
+## 0. Must do before ordering
+
+- [ ] **One night with the lid closed.** In the morning, check that Wi-Fi stayed up and every sensor came through. If Wi-Fi is bad, plan for an ESP32 with an external antenna.
+- [ ] **Siren:** look at its screw terminals and its label. Red wire is on #1 or #2? ______ Volts ______ Amps ______
+- [ ] **Print the board at 1:1** (100 x 100 mm) and lay the real ESP32, radio and connectors on it, **with a USB cable plugged in**. The plug passes just above the radio.
 
 ## 1. The box
 
@@ -28,7 +34,7 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 - [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its right edge near the right wall)
 - [ ] Clearance above that area with the lid shut: ______ mm
 
-The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is 16 mm.
+The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is about 18 mm.
 
 ## 3. Battery
 
@@ -45,14 +51,14 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 ## 4. Holes and cables
 
 - [ ] Existing cable holes: position and diameter: ______
-- [ ] Does the adapter's cable or plug fit through one? A 5.5 mm plug needs a 12 mm hole: ______
+- [ ] Adapter: 19 to 20 V **DC**, 2 A. Its two bare wires go into the DC IN screws, so the plug gets cut off. Measure which wire is + first: ______
 - [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
 - [ ] Free space to the **right** of the box, for that antenna: ______ mm
 - [ ] Hole in the **right** wall: diameter ______ mm, its middle to the box floor ______ mm, its middle to the back wall ______ mm
 - [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
 - [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
 - [ ] What is the box mounted on: drywall, wood, brick or metal? ______
-- [x] Wi-Fi with the lid shut: works, about -67 dBm
+- [ ] Wi-Fi with the lid shut: only about 4 minutes tested, about -67 dBm. A full night is **not done**
 - [ ] Wi-Fi with the battery in the box and the lid shut: ______ dBm (-70 or better is good)
 
 ## 5. The parts you already have
@@ -64,7 +70,7 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
 - [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
 - [ ] CC1101: the farthest sensor still comes through with the radio in the closed box: ______
-- [x] Siren: Ademco, terminals GND, #2 and #1, two wires used
+- [x] Siren: Ademco, terminals GND, #2 and #1, two wires used. Looks like a WAVE-2, not confirmed by a label
 - [ ] Siren label, on the case or the back: volts ______ amps ______ (6 to 12 V, 0.5 A expected)
 - [x] Speaker label: 16 ohm, 3 W
 - [ ] Speaker, with a multimeter: red to yellow ______ ohm (about 14 to 16 expected), black to red ______ (no connection expected)

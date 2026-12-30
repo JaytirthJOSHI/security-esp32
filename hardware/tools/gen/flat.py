@@ -1,8 +1,8 @@
 # One-page schematic for EasyEDA: every named net gets a global label, no power flags, own power symbols
 import sys,re; from sheets import *
 import k
-OUT=sys.argv[1]; sh=[s1(),s2(),s3(),s4()]; OFF=[(0,0),(330,0),(0,234),(330,234)]
-m=k.Sheet('alarm','Alarm Rescue Board',9,'A1'); R=uid('root'); m.id=R
+OUT=sys.argv[1]; sh=[s1(),s2(),s3(),s4(),s5()]; OFF=[(0,0),(330,0),(0,234),(330,234),(0,468)]
+m=k.Sheet('alarm','Alarm Rescue Board',9,'A0'); R=uid('root'); m.id=R
 for s,(dx,dy) in zip(sh,OFF):
     mv=lambda p:(p[0]+dx,p[1]+dy)
     for c in s.syms:

@@ -34,7 +34,7 @@ def rect(x0,y0,x1,y1): return[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
 def keep(pts,name,tracks=True):
     z=pcbnew.ZONE(b); z.SetIsRuleArea(True); ls=pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); z.SetLayerSet(ls); z.SetZoneName(name)
     z.SetDoNotAllowTracks(tracks); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True) if hasattr(z,'SetDoNotAllowCopperPour') else z.SetDoNotAllowZoneFills(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False); poly(z,pts); b.Add(z)
-keep(rect(0.3,64.6,9.3,86),'Wi-Fi antenna: no copper'); keep(rect(0.3,60,6,92),'Wi-Fi antenna edge')
+keep(rect(0.3,56.6,9.3,78),'Wi-Fi antenna: no copper'); keep(rect(0.3,52,6,84),'Wi-Fi antenna edge')
 for x in(4,96):
     for y in(4,96): keep(rect(x-3.7,y-3.7,x+3.7,y+3.7),'Screw head')
 def gnd(layer):

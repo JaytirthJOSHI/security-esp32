@@ -16,40 +16,40 @@
 <polyline points="396,489 479,520" fill="none" stroke="#52606d" stroke-width="1.5"/>
 <circle cx="479" cy="520" r="4" fill="#52606d"/>
 <rect x="765" y="585.4" width="9" height="48.400000000000006" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0" />
-<rect x="535.0" y="486.4" width="220.00000000000003" height="220.00000000000003" rx="4" fill="#2f855a" stroke="#1f2933" stroke-width="2" fill-opacity="0.82"/>
+<rect x="535.0" y="423.7" width="220.00000000000003" height="220.00000000000003" rx="4" fill="#2f855a" stroke="#1f2933" stroke-width="2" fill-opacity="0.82"/>
 <circle cx="579.0" cy="649.2" r="70.4" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="7 5"/>
-<circle cx="744.0" cy="497.4" r="4.5" fill="#fff" stroke="#1f2933"/>
-<circle cx="546.0" cy="497.4" r="4.5" fill="#fff" stroke="#1f2933"/>
-<circle cx="744.0" cy="695.4" r="4.5" fill="#fff" stroke="#1f2933"/>
-<circle cx="546.0" cy="563.4" r="4.5" fill="#fff" stroke="#1f2933"/>
-<rect x="557.0" y="495.2" width="59.400000000000006" height="35.2" rx="3" fill="#f6e05e" stroke="#1f2933" stroke-width="1.5" />
-<rect x="557.0" y="636.0" width="121.00000000000001" height="61.60000000000001" rx="3" fill="#1f2937" stroke="#1f2933" stroke-width="1.5" />
-<rect x="572.4" y="644.8" width="39.6" height="44.0" rx="0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" />
-<rect x="559.2" y="644.8" width="12.100000000000001" height="44.0" rx="0" fill="#f6ad55" stroke="#1f2933" stroke-width="1" />
-<rect x="682.4" y="587.6" width="66.0" height="44.0" rx="2" fill="#2b6cb0" stroke="#1f2933" stroke-width="1.5" />
+<circle cx="744.0" cy="434.7" r="4.5" fill="#fff" stroke="#1f2933"/>
+<circle cx="546.0" cy="434.7" r="4.5" fill="#fff" stroke="#1f2933"/>
+<circle cx="744.0" cy="632.7" r="4.5" fill="#fff" stroke="#1f2933"/>
+<circle cx="546.0" cy="632.7" r="4.5" fill="#fff" stroke="#1f2933"/>
+<rect x="630.4" y="425.9" width="110" height="22" rx="3" fill="#f6e05e" stroke="#1f2933" stroke-width="1.5" />
+<rect x="535.6" y="541.1" width="114.4" height="61.60000000000001" rx="3" fill="#1f2937" stroke="#1f2933" stroke-width="1.5" />
+<rect x="551" y="549.9" width="39.6" height="44.0" rx="0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" />
+<rect x="537.8" y="549.9" width="12.100000000000001" height="44.0" rx="0" fill="#f6ad55" stroke="#1f2933" stroke-width="1" />
+<rect x="687.9" y="587.6" width="66.0" height="44.0" rx="2" fill="#2b6cb0" stroke="#1f2933" stroke-width="1.5" />
 <rect x="746.2" y="602.56" width="22.0" height="14.080000000000002" rx="0" fill="#d69e2e" stroke="#1f2933" stroke-width="1.2" />
 <rect x="766.0" y="599.48" width="20" height="20.24" rx="2" fill="#374151" stroke="#1f2933" stroke-width="1.5" />
 <rect x="786" y="601.6800000000001" width="120" height="15.840000000000002" rx="7" fill="#111827" stroke="#1f2933" stroke-width="1.5" />
 <rect x="142" y="589.8" width="9" height="48.400000000000006" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0" />
-<path d="M 75 614.0 L 156 614.0 Q 170 614.0 170 596.4 L 170 449.0 Q 170 435.79999999999995 184 435.79999999999995 L 563.6 435.79999999999995 Q 576.8 435.79999999999995 576.8 449.0 L 576.8 499.59999999999997" fill="none" stroke="#7b341e" stroke-width="6" stroke-linecap="round"/>
+<path d="M 75 614.0 L 156 614.0 Q 170 614.0 170 596.4 L 170 409 Q 170 396 184 396 L 554 396 Q 567 396 567 409 L 567 450" fill="none" stroke="#7b341e" stroke-width="6" stroke-linecap="round"/>
 <text x="128" y="570" font-size="16" text-anchor="end" fill="#1f2933" font-weight="700">Power cable</text>
 <text x="128" y="591" font-size="16" text-anchor="end" fill="#1f2933" font-weight="400">from adapter</text>
 <text x="790" y="652" font-size="16" text-anchor="start" fill="#1f2933" font-weight="700">345 MHz antenna,</text>
 <text x="790" y="672" font-size="16" text-anchor="start" fill="#1f2933" font-weight="400">through the side hole</text>
 <text x="790" y="710" font-size="16" text-anchor="start" fill="#c0392b" font-weight="400">Leave this side free</text>
 <text x="450" y="208" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Power parts, far from the radio</text>
-<polyline points="603.2,218 603.2,512.8" fill="none" stroke="#52606d" stroke-width="1.5"/>
-<circle cx="603.2" cy="512.8" r="4" fill="#52606d"/>
+<polyline points="603.2,218 603.2,470" fill="none" stroke="#52606d" stroke-width="1.5"/>
+<circle cx="603.2" cy="470" r="4" fill="#52606d"/>
 <text x="300" y="280" font-size="17" text-anchor="start" fill="#1f2933" font-weight="700">ESP32 board</text>
-<polyline points="408,275 625.2,275 625.2,666.8" fill="none" stroke="#52606d" stroke-width="1.5"/>
-<circle cx="625.2" cy="666.8" r="4" fill="#52606d"/>
+<polyline points="408,275 620,275 620,575" fill="none" stroke="#52606d" stroke-width="1.5"/>
+<circle cx="620" cy="575" r="4" fill="#52606d"/>
 <text x="530" y="348" font-size="17" text-anchor="start" fill="#1f2933" font-weight="700">Radio</text>
 <polyline points="582,342 713.2,342 713.2,609.6" fill="none" stroke="#52606d" stroke-width="1.5"/>
 <circle cx="713.2" cy="609.6" r="4" fill="#52606d"/>
-<line x1="565.8" y1="680.0" x2="565.8" y2="780" stroke="#52606d" stroke-width="1.5" />
-<circle cx="565.8" cy="680.0" r="4" fill="#52606d"/>
-<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Wi-Fi already works with the lid shut, so the big round knockout (dashed) can stay closed. If the signal</text>
-<text x="143" y="822" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">gets weak later, punch it out: the ESP32's antenna end (orange) sits right in front of it.</text>
+<line x1="543" y1="590" x2="543" y2="780" stroke="#52606d" stroke-width="1.5" />
+<circle cx="543" cy="590" r="4" fill="#52606d"/>
+<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Wi-Fi was tried with the lid shut for only about 4 minutes. A full night is not done. If the signal is weak,</text>
+<text x="143" y="822" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">use an ESP32 board with a plug-on antenna. The printed one (orange) sits just above the knockout, not in front of it.</text>
 <text x="1080" y="44" font-size="26" text-anchor="start" fill="#1f2933" font-weight="700">Close-up from above, cut through</text>
 <text x="1080" y="72" font-size="16" text-anchor="start" fill="#52606d" font-weight="400">Sizes are estimates. Measure with the real radio.</text>
 <rect x="1020" y="640" width="403" height="13" rx="0" fill="#9aa5b1" stroke="#1f2933" stroke-width="2" />

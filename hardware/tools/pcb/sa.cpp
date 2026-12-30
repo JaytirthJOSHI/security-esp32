@@ -4,7 +4,7 @@ mt19937 rg; double U(){return uniform_real_distribution<>(0,1)(rg);}
 Pt rt(double x,double y,int a){a=((a%360)+360)%360; if(a==90)return{y,-x,0}; if(a==180)return{-x,-y,0}; if(a==270)return{-y,x,0}; return{x,y,0};}
 vector<Part>P; int nn,gnd; vector<vector<int>> np;
 void box(const Part&p,double*q){Pt a=rt(p.b[0],p.b[1],p.rot),b=rt(p.b[2],p.b[3],p.rot);q[0]=p.x+min(a.x,b.x);q[2]=p.x+max(a.x,b.x);q[1]=p.y+min(a.y,b.y);q[3]=p.y+max(a.y,b.y);}
-double M=0.25; vector<array<double,4>> KO={{0,60,10,92},{69.5,70,100,89}};
+double M=0.25; vector<array<double,4>> KO={{0,52,10,84},{69.5,74.5,100,94.5},{9,20.9,21,23.6}};
 double ov(double*a,double*b,double m){double w=min(a[2],b[2])-max(a[0],b[0])+m,h=min(a[3],b[3])-max(a[1],b[1])+m;return w>0&&h>0?w*h+0.6*min(w,h):0;}
 double pen(int i){double a[4],b[4],s=0;box(P[i],a);for(int j=0;j<(int)P.size();j++)if(j!=i){box(P[j],b);s+=ov(a,b,M);}
  auto&g=P[i].g;s+=5*(max(0.,g[0]-a[0])+max(0.,g[1]-a[1])+max(0.,a[2]-g[2])+max(0.,a[3]-g[3])); if(!P[i].fx)for(auto&k:KO){double q[4]={k[0],k[1],k[2],k[3]};s+=ov(a,q,0);} return s;}

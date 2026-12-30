@@ -7,13 +7,14 @@ Needs Docker, Python 3 and git. Do not run them while you have unsaved work open
 | Step | Command | Status |
 |---|---|---|
 | Set up once | `sh setup.sh` | run on 2026-12-30 |
-| Make the schematic in `out/` | `python3 gen/mksym.py && cp symbols/Alarm.kicad_sym out/ && bash run.sh` | re-run from a clean copy on 2026-12-30, all 5 sheets identical to the repo |
-| Check wiring against the intended list | `python3 check.py` | 82 nets, 0 differences |
-| Check footprints have the right pads | `python3 fpcheck.py` | 149 parts, clean |
-| Make the JLCPCB files | see the top of `jlc/make_order_files.py` | re-run, identical to `hardware/fab/` |
-| Place parts | `pcb/fixed.py` holds hand-placed parts, `pcb/sa.cpp` places the rest, `pcb/placement.txt` is the result used | |
-| Make the board | `pcb/mkboard.py`, `route.sh`, `fin.py`, then `fix2.py` to `fix4.py` | the order used for draft 2. The fix scripts expect the board in a `full/` folder here, and some steps were one-off |
-| Make the EasyEDA version | `gen/flat.py`, `eda/names.py`, `eda/pcb.py`, `pcb/uniq.py`, then `pcb/verify.py` | same caveat |
+| Make the schematic in `out/` | `python3 gen/mksym.py && cp symbols/Alarm.kicad_sym out/ && bash run.sh` | re-run from a clean copy on 2026-12-30, all sheets identical to the repo |
+| Check wiring against the intended list | `python3 check.py` | 96 nets, 0 differences |
+| Check footprints have the right pads | `python3 fpcheck.py` | 172 parts, clean |
+| Place parts | `pcb/fixed.py` holds hand-placed parts, `pcb/geom.py` and `pcb/sa.cpp` place the rest, `pcb/placement.txt` is the result used | |
+| Make the bare board | in `pcb/`, inside the `kc` container: `python3 mkboard.py placement.txt alarm` | |
+| Route it | `bash pcb/route.sh alarm 60 1` | the result used is saved as `pcb/alarm.ses`, so this can be skipped |
+| Finish it | `sh finish.sh alarm` | about 1 minute. Ground copper, labels, rule check, PDF, all files in `hardware/fab/` |
+| Make the EasyEDA version | `sh easyeda.sh` | about 1 minute. Ends by comparing all three versions: 0 differences |
 
 - `gen/parts.py` holds every part number. `gen/sheets.py` holds the circuit.
 - `route.sh` needs [Freerouting](https://github.com/freerouting/freerouting) 2.6.0 saved as `pcb/fr/fr.jar`.

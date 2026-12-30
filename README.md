@@ -1,5 +1,13 @@
 # security-esp32
 
+**Give your old Honeywell wireless sensors a new brain.**
+
+<p align="center">
+  <img src="docs/images/board-draft-3.png" width="640" alt="Top view of the Alarm Rescue Board, draft 3: screw terminals for power, battery, siren, strobe and speaker, with sockets for an ESP32 and a CC1101 radio">
+  <br>
+  <em>Draft 3 of the board, a preview from the design files. Not made yet, that is the next step.</em>
+</p>
+
 **Alarm Rescue Board:** one board in a locked metal box. It holds an ESP32 board and a CC1101 radio in sockets, listens to Honeywell 5800 wireless sensors at 345 MHz, drives a siren and a speaker, and keeps running from a 12 V battery when the power goes out.
 
 **Status: schematic draft 2 and PCB layout draft 2. Nothing has been built or tested.** The layout is auto-routed, and heat and part positions still need checking against the real box and modules. Do not order it yet.

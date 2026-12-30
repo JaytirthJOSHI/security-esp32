@@ -61,7 +61,7 @@ The board needs about **49 mm**: 12 mm standoffs, then the ESP32 and radio stand
 ## 4. Holes and cables
 
 - [ ] Existing cable holes: position and diameter: ______
-- [ ] Adapter: 19 to 20 V **DC**, 2 A. Its two bare wires go into the DC IN screws, so the plug gets cut off. Measure which wire is + first: ______
+- [ ] Adapter: 19 to 20 V **DC**, 2 A. Its two bare wires go into the DC IN screws, so the plug gets cut off. Measure which wire is + first: ______ The 24 V, 2 A adapter looked at on 2026-12-30 is **not** suitable
 - [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
 - [ ] Free space to the **right** of the box, for that antenna: ______ mm
 - [ ] Hole in the **right** wall. Owner's estimates, 2026-12-30, check with a ruler: diameter about **25 mm**, its middle about **65 mm** above the box floor and about **25 mm** from the back wall (65 mm from the front edge)

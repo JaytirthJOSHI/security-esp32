@@ -1,12 +1,24 @@
-# Order guide, draft 3
+# Order guide, draft 3.1
 
 For the day you order. Work from top to bottom and stop if a step fails.
 
 ## Before you open JLCPCB
 
-- [ ] **Paper check.** Print [board-1to1.pdf](board-1to1.pdf) at "Actual size". Its two lines must be exactly 100 mm. Lay the real ESP32, radio and a plugged-in USB cable on it. No printer? Copy [paper-test.svg](paper-test.svg) by hand. Then cut it out, put its left hole (H7) on the screw spot in the box, and check that the radio's antenna goes through the side hole. **A board that does not fit cannot be fixed after ordering.**
-- [ ] The box has a flat 100 x 100 mm spot, with about 49 mm of depth above it, 12 mm standoffs included.
-- [ ] Look at the lid-closed test. If Wi-Fi dropped, you need an ESP32 with a plug-on antenna. The board stays the same if it is also a 30-pin DevKit with the same pins.
+These two can make the board useless, and neither can be fixed after ordering:
+
+- [ ] **ESP32.** The two pin rows are 25.4 mm apart, centre to centre, with 15 pins in each. With the antenna up, the corner pins read EN top left, D23 top right, VIN bottom left and 3V3 bottom right. The board has not been laid on a print yet, and neither has a plugged-in USB cable.
+- [ ] **Box screw.** 4.2 mm thick or less, with a head of 8.2 mm or less.
+
+Done:
+
+- [x] Paper test in the box, 2026-12-30: the screw spot, the radio and the side hole line up. See [audit 6](audits/audit-6.md).
+- [x] All 51 part kinds in stock at JLCPCB, checked again on 2026-12-30. The scarcest is the radio socket, C55160383, with 290 left. Two boards need 2.
+
+These do not change the board, but settle them before you use it:
+
+- [ ] The night with the lid closed. If Wi-Fi dropped, you need a 30-pin ESP32 DevKit with a plug-on antenna and the same pins.
+- [ ] Which siren screw the red wire is on.
+- [ ] An adapter of **19 to 20 V DC**, 2 A or more. The 24 V, 2 A one that was looked at must not be used.
 
 ## 1. Import into EasyEDA
 
@@ -43,7 +55,7 @@ If one is wrong, turn it in the preview, or leave a note for JLCPCB with the par
 
 ## 5. Pay
 
-- [ ] The total is near 98 dollars with shipping. If it is far off, find out why first.
+- [ ] The total is about 98 to 103 dollars with shipping, an estimate. If it is far off, find out why first.
 - [ ] The coupon shows in the cart and covers it. It may only work once.
 
 ## When it arrives

@@ -37,6 +37,7 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 | [hardware/fab/bom.csv](hardware/fab/bom.csv) | Parts list with LCSC numbers |
 | [hardware/fab/jlcpcb-bom.csv](hardware/fab/jlcpcb-bom.csv), [jlcpcb-placement.csv](hardware/fab/jlcpcb-placement.csv) | The two files to upload to JLCPCB |
 | [hardware/fab/alarm-gerbers.zip](hardware/fab/alarm-gerbers.zip) | Board files for a direct upload, if the EasyEDA import fails |
+| [hardware/bracket/](hardware/bracket/) | 3D-printed bracket that holds the board in the box. Draft, never printed |
 | [hardware/sim/](hardware/sim/) | Simulations of the power paths, battery faults, converters, strobe and heat |
 | [hardware/tools/](hardware/tools/) | Scripts that make the design |
 | [firmware/](firmware/) | Breadboard radio test and sensor decoder |

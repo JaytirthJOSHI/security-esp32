@@ -21,7 +21,9 @@
 | **Cart** | **86.11** | **about 98** |
 | **Left of the 130 credit** | 43.89 | **about 32** |
 
-Most of it is JLCPCB's loading fee, about 3.09 for each special part kind: the watchdog, the header's fuse and the bigger transistor. All 51 part kinds were in stock. The scarcest is the radio socket, C55160383, with 295 left.
+A second estimate from live part prices on 2026-12-30, for draft 3.1, gives about 28 for the parts and 8 loading fees, so a cart of about **103**. Expect 98 to 103. Only JLCPCB's own cart is a real price.
+
+Most of it is JLCPCB's loading fee, about 3.09 for each special part kind: the watchdog, the header's fuse and the bigger transistor. All 51 part kinds were in stock. The scarcest is the radio socket, C55160383, with 290 left.
 
 # The old quote, draft 2
 
@@ -61,7 +63,7 @@ Most of it is JLCPCB's loading fee, about 3.09 for each special part kind: the w
 | 19 to 20 V DC, 2 A wall adapter. The plug gets cut off | 10 | guess |
 | 5 A blade fuse and inline holder | 4 | guess |
 | Lid tamper switch, optional | 2 | guess |
-| Standoffs, battery terminal covers, rubber grommet | 4 | guess |
+| Standoffs, battery terminal covers, rubber grommet, a longer box screw with a spacer | 4 | guess |
 | **Subtotal** | **20** | |
 
 Reused, so not counted: ESP32 board, CC1101 radio, 345 MHz antenna, siren, speaker, box. Battery not counted.

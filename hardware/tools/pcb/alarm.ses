@@ -149,7 +149,7 @@
     )
     (component "Capacitor_SMD:C_1206_3216Metric::1"
       (place C102 310000 -239500 front 0)
-      (place C121 76000 -331000 front 0)
+      (place C121 76000 -325500 front 0)
       (place C201 460000 -399000 front 0)
       (place C412 870000 -195000 front 0)
       (place C414 870000 -331000 front 0)
@@ -206,7 +206,7 @@
     (component "Capacitor_SMD:C_1206_3216Metric::2"
       (place C105 244000 -356000 front 270)
       (place C115 70000 -446000 front 270)
-      (place C116 44000 -446000 front 270)
+      (place C116 44000 -459000 front 270)
     )
     (component "Resistor_SMD:R_1206_3216Metric"
       (place R205 632000 -421000 front 180)
@@ -848,16 +848,8 @@
         )
         (wire
           (path F.Cu 2500
-            31536 -455786
-            39036 -455786
-            44000 -460750
-          )
-        )
-        (via "Via[0-1]_600:300_um" 31536 -455786
-        )
-        (wire
-          (path F.Cu 2500
-            44000 -460750
+            44000 -473750
+            57000 -473750
             70000 -460750
           )
         )
@@ -2370,7 +2362,8 @@
         (wire
           (path F.Cu 8000
             70000 -431250
-            44000 -431250
+            57000 -444250
+            44000 -444250
           )
         )
         (wire

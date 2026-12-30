@@ -9,7 +9,7 @@ Needs Docker, Python 3 and git. Do not run them while you have unsaved work open
 | Set up once | `sh setup.sh` | run on 2026-12-30 |
 | Make the schematic in `out/` | `python3 gen/mksym.py && cp symbols/Alarm.kicad_sym out/ && bash run.sh` | re-run from a clean copy on 2026-12-30, all sheets identical to the repo |
 | Check wiring against the intended list | `python3 check.py` | 96 nets, 0 differences |
-| Check footprints have the right pads | `python3 fpcheck.py` | 172 parts, clean |
+| Check footprints have the right pads | `python3 fpcheck.py` | 173 parts, clean |
 | Place parts | `pcb/fixed.py` holds hand-placed parts, `pcb/geom.py` and `pcb/sa.cpp` place the rest, `pcb/placement.txt` is the result used | |
 | Make the bare board | in `pcb/`, inside the `kc` container: `python3 mkboard.py placement.txt alarm` | |
 | Route it | `bash pcb/route.sh alarm 60 1` | the result used is saved as `pcb/alarm.ses`, so this can be skipped |

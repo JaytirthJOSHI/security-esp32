@@ -8,7 +8,7 @@ def segd(x,y,t):
     a,e=t.GetStart(),t.GetEnd(); ax,ay,ex,ey=map(T,(a.x,a.y,e.x,e.y)); d=(ex-ax)**2+(ey-ay)**2; u=0 if d==0 else max(0,min(1,((x-ax)*(ex-ax)+(y-ay)*(ey-ay))/d))
     return math.hypot(x-ax-u*(ex-ax),y-ay-u*(ey-ay))
 def tw(t): return T(t.GetWidth(pcbnew.F_Cu) if t.GetClass()=='PCB_VIA' else t.GetWidth())/2
-KO=[(0,51,10.5,85)]+[(x-4.6,y-4.6,x+4.6,y+4.6) for x in(4,96) for y in(4,96)]
+KO=[(0,51,10.5,85)]+[(x-4.6,y-4.6,x+4.6,y+4.6) for x in(4,96) for y in(4,96)]+[(-.9,33.4,8.5,42.8)]
 def free(x,y,r,layerF=False,own=None):
     if not(1.2<x<98.8 and 1.2<y<98.8) or any(a<x<c and q<y<d for a,q,c,d in KO): return False
     for x0,y0,x1,y1,n,p in pads:
@@ -38,7 +38,7 @@ for x0,y0,x1,y1,n,p in list(pads):
         t=pcbnew.PCB_TRACK(b); t.SetStart(V(cx,cy)); t.SetEnd(V(x,y)); t.SetWidth(mm(.4)); t.SetLayer(pcbnew.F_Cu); t.SetNet(gn); b.Add(t); have+=1; add+=1
     if have==0: miss.append((r,p.GetNumber()))
 print('ground vias added',add,'pads with none close',miss)
-m=.35; ko=[(.3,56.6,9.3,78),(.3,52,6,84)]+[(x-3.7,y-3.7,x+3.7,y+3.7) for x in(4,96) for y in(4,96)]
+m=.35; ko=[(.3,56.6,9.3,78),(.3,52,6,84)]+[(x-3.7,y-3.7,x+3.7,y+3.7) for x in(4,96) for y in(4,96)]+[(.3,33.8,8.1,42.4)]
 def ps(r):
     s=pcbnew.SHAPE_POLY_SET(); s.NewOutline()
     for x,y in((r[0],r[1]),(r[2],r[1]),(r[2],r[3]),(r[0],r[3])): s.Append(mm(x),mm(y))

@@ -10,9 +10,9 @@
 
 **Alarm Rescue Board:** one board in a locked metal box. It holds an ESP32 board and a CC1101 radio in sockets, listens to Honeywell 5800 wireless sensors at 345 MHz, drives a siren, a strobe and a speaker, resets itself if it freezes, and keeps running from a 12 V battery when the power goes out.
 
-**Status: draft 3. Nothing has been built or tested.** Every power path was simulated and the rule checks are clean, but that does not replace a real test. Do not order it yet.
+**Status: draft 3. Nothing has been built or tested.** Every power path was simulated and the rule checks are clean, but that does not replace a real test.
 
-**Fix before ordering:**
+**Before ordering,** follow the [order guide](docs/ordering.md):
 - Do the three checks at the top of the [measuring checklist](docs/measuring-checklist.md): one night with the lid closed, the siren's screws and label, and a 1:1 paper print with the real parts on it.
 - Look at every part's rotation in JLCPCB's preview.
 
@@ -26,6 +26,8 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 |---|---|
 | [docs/status.md](docs/status.md) | **Start here:** what is done, what blocks the order, what to audit next |
 | [docs/schematic.pdf](docs/schematic.pdf) | All sheets, no KiCad needed |
+| [docs/ordering.md](docs/ordering.md) | Step by step for the order |
+| [docs/part-directions.png](docs/part-directions.png) | Which way every part must sit, to compare with JLCPCB's preview |
 | [docs/board-1to1.pdf](docs/board-1to1.pdf) | The board at real size. Print at 100 % and lay the real parts on it |
 | [docs/design-notes.md](docs/design-notes.md) | How it works, runtime table, antennas, what is unverified |
 | [docs/cost.md](docs/cost.md) | What it costs and what to buy |
@@ -34,6 +36,7 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 | [hardware/](hardware/) | KiCad 9 project, open `alarm.kicad_pro` |
 | [hardware/fab/bom.csv](hardware/fab/bom.csv) | Parts list with LCSC numbers |
 | [hardware/fab/jlcpcb-bom.csv](hardware/fab/jlcpcb-bom.csv), [jlcpcb-placement.csv](hardware/fab/jlcpcb-placement.csv) | The two files to upload to JLCPCB |
+| [hardware/fab/alarm-gerbers.zip](hardware/fab/alarm-gerbers.zip) | Board files for a direct upload, if the EasyEDA import fails |
 | [hardware/sim/](hardware/sim/) | Simulations of the power paths, battery faults, converters, strobe and heat |
 | [hardware/tools/](hardware/tools/) | Scripts that make the design |
 | [firmware/](firmware/) | Breadboard radio test and sensor decoder |

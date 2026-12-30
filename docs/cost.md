@@ -50,7 +50,7 @@ Most of it is JLCPCB's loading fee, about 3.09 for each special part kind: the w
 - DDP normally means import tax is included. The checkout page has the final word.
 - Cheapest shipping was 23.93, 8 to 10 business days, only for orders up to 59 dollars.
 - Build time shown: 24 hours for the boards, 3 to 4 days for assembly.
-- The coupon showed up in the cart. Its rules ask for a project made in EasyEDA and saved online. Whether an imported project counts is not confirmed.
+- The coupon showed up in the cart. Its rules ask for a project made in EasyEDA and saved online. The owner says an imported project counts.
 - The surface finish in this quote was OSP. Lead-free HASL keeps better and is easier to rework by hand, so check its price.
 - The board will change before ordering, so this price will too.
 

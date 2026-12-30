@@ -15,16 +15,16 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 | Alarm firmware | **Does not exist.** Only a breadboard radio test and a sensor decoder |
 | Built or measured | **No** |
 
-**Do not order yet.**
-
-The pull request stays a draft until the paper print has been checked.
+**The owner plans to order draft 3 as it is.** Follow the [order guide](ordering.md). The factory files were checked in [audit 5](audits/audit-5.md).
 
 ## Owner's decisions, 2026-12-30
 
 - Dropping the second spare input and the barrel jack is fine.
 - No strobe will be connected for now. The output stays on the board.
 - The git history stays as it is.
-- Nothing gets ordered yet.
+- No new features before ordering. The meter, clock, temperature and bump sensors that were offered are left out.
+- The design may be imported into EasyEDA. It does not have to be made there.
+- The owner places the order, nobody else.
 
 ## What draft 3 changed
 
@@ -41,7 +41,7 @@ The pull request stays a draft until the paper print has been checked.
 1. **One night with the lid closed,** then check Wi-Fi and every sensor. **Running, not finished.** The lid has been closed since the evening of 2026-12-29. So far Wi-Fi is about -67 dBm and all six sensors are heard.
 2. **Look at the siren's screws and label.** Notes disagree on whether red is on #1 or #2.
 3. **Print [board-1to1.pdf](board-1to1.pdf)** at 100 %, check its 100 mm lines with a ruler, and lay the real ESP32, radio and connectors on it, with a USB cable plugged in.
-4. **Check every part's rotation** in JLCPCB's preview. `hardware/fab/jlcpcb-placement.csv` has corrections nobody has looked at yet. Q205 and Q207 are a guess: their big metal tab must sit on the big pad.
+4. **Check every part's rotation** in JLCPCB's preview against [part-directions.png](part-directions.png). `hardware/fab/jlcpcb-placement.csv` has corrections nobody has looked at yet. Q205 and Q207 are a guess: their big metal tab must sit on the big pad.
 5. **Get a new quote.** The old one is no longer valid.
 
 ## First power-up
@@ -80,8 +80,10 @@ Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 1
 | Where | What |
 |---|---|
 | `hardware/alarm.kicad_pro` | The KiCad 9 project |
+| `docs/ordering.md` | Step by step for the order |
+| `docs/part-directions.png` | Which way every part must sit |
 | `docs/board-1to1.pdf` | The board at real size, for the paper check |
-| `hardware/fab/` | Parts list and the two JLCPCB upload files |
+| `hardware/fab/` | Parts list, the two JLCPCB upload files, and Gerbers as a backup |
 | `hardware/sim/` | Simulations: power paths, battery faults, converters, strobe, heat |
 | `hardware/tools/` | Scripts that make the schematic, board and order files |
 | `docs/audits/` | Past audits |

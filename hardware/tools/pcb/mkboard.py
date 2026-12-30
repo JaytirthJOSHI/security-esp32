@@ -37,6 +37,7 @@ def keep(pts,name,tracks=True):
 keep(rect(0.3,56.6,9.3,78),'Wi-Fi antenna: no copper'); keep(rect(0.3,52,6,84),'Wi-Fi antenna edge')
 for x in(4,96):
     for y in(4,96): keep(rect(x-3.7,y-3.7,x+3.7,y+3.7),'Screw head')
+import math; keep([(4.5+3.7*math.cos(math.pi*k/12),38.2+3.7*math.sin(math.pi*k/12)) for k in range(24)],'Screw head')
 def gnd(layer):
     z=pcbnew.ZONE(b); z.SetLayer(layer); z.SetNet(nets['GND']); z.SetLocalClearance(mm(.25)); z.SetMinThickness(mm(.25)); z.SetThermalReliefGap(mm(.3)); z.SetThermalReliefSpokeWidth(mm(.6)); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); poly(z,rect(.4,.4,99.6,99.6)); b.Add(z)
 gnd(pcbnew.B_Cu)

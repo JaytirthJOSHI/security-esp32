@@ -4,14 +4,14 @@ For the day you order. Work from top to bottom and stop if a step fails.
 
 ## Before you open JLCPCB
 
-- [ ] **Paper check.** Print [board-1to1.pdf](board-1to1.pdf) at "Actual size". Its two lines must be exactly 100 mm. Lay the real ESP32, radio and a plugged-in USB cable on it. **A board that does not fit cannot be fixed after ordering.**
+- [ ] **Paper check.** Print [board-1to1.pdf](board-1to1.pdf) at "Actual size". Its two lines must be exactly 100 mm. Lay the real ESP32, radio and a plugged-in USB cable on it. Then cut it out, put its left hole (H7) on the screw spot in the box, and check that the radio's antenna goes through the side hole. **A board that does not fit cannot be fixed after ordering.**
 - [ ] The box has a flat 100 x 100 mm spot, with about 49 mm of depth above it, 12 mm standoffs included.
 - [ ] Look at the lid-closed test. If Wi-Fi dropped, you need an ESP32 with a plug-on antenna. The board stays the same if it is also a 30-pin DevKit with the same pins.
 
 ## 1. Import into EasyEDA
 
 - [ ] Import `hardware/easyeda/alarm-easyeda.zip` into EasyEDA Pro as a KiCad project, and save it online. **Nobody has tried this import yet.**
-- [ ] The board is 100 x 100 mm and has the owl, all labels, 7 screw terminals and copper on both sides.
+- [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
 - [ ] Rebuild the copper areas if it asks, then run its rule check (DRC). No unconnected wires, no shorts. The two halves of JP301 are joined on purpose.
 
 If the import looks wrong, do not repair it by hand. `hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly. The coupon may not work that way.

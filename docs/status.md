@@ -6,8 +6,8 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 
 | Item | State |
 |---|---|
-| Schematic | Draft 3, 172 parts, 96 nets. KiCad rule check clean, wiring matches a hand-written list |
-| PCB | Draft 3, 100 x 100 mm, 2 layers. 0 errors, 0 unconnected, 0 differences from the schematic |
+| Schematic | Draft 3.1, 173 parts, 96 nets. KiCad rule check clean, wiring matches a hand-written list |
+| PCB | Draft 3.1, 100 x 100 mm, 2 layers. 0 errors, 0 unconnected, 0 differences from the schematic |
 | Power paths | All simulated, see [audit 4](audits/audit-4.md) |
 | Heat | Estimated only. Hottest part about 102 C, limit 125 C |
 | EasyEDA Pro version | `hardware/easyeda/alarm-easyeda.zip`, same wiring as the KiCad board. **This version has not been imported yet** |
@@ -15,7 +15,7 @@ Last updated 2026-12-30. Start here if you are picking this project up.
 | Alarm firmware | **Does not exist.** Only a breadboard radio test and a sensor decoder |
 | Built or measured | **No** |
 
-**The owner plans to order draft 3 as it is.** Follow the [order guide](ordering.md). The factory files were checked in [audit 5](audits/audit-5.md).
+**Draft 3.1 is draft 3 plus one screw hole, H7,** for the screw spot in the box. The circuit, the parts and the tracks between them are the same, so "draft 3" elsewhere in these docs still applies. See [audit 6](audits/audit-6.md). Follow the [order guide](ordering.md).
 
 ## Owner's decisions, 2026-12-30
 
@@ -72,7 +72,7 @@ Use a bench supply limited to 0.3 A, no battery, no ESP32 board. Check 5 V and 1
 - 30-pin ESP32 "DevKit V1" board and a CC1101 module with a screw-on antenna, both in sockets.
 - The real box uses other radio pins than this board: CSN 5, GDO0 4, GDO2 21. SCK 18, MISO 19 and MOSI 23 are the same.
 - The antenna goes out through the hole in the right wall. Power comes in from the left.
-- Box measurements so far are the owner's estimates, in the [measuring checklist](measuring-checklist.md). **How the board is held is not settled:** the screw spots in the box do not line up with the board's holes. The board stays as it is.
+- Box measurements so far are the owner's estimates, in the [measuring checklist](measuring-checklist.md). The board hangs from one screw through H7, plus stick-on standoffs. **Not tried yet in the real box.**
 - The real box used to have its lid **open**. It has been closed since the evening of 2026-12-29, for the test above.
 - **Not confirmed:** the ESP32's corner pins. With the antenna up they should read EN top left, D23 top right, VIN bottom left, 3V3 bottom right.
 

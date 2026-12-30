@@ -21,14 +21,15 @@ const todo = [
   'Radio: all 8 pins line up. Pins and names match sheet 3. Its antenna connector points off the right edge.',
   'Screw terminals: there is room for your wires and a screwdriver.',
   'Zip tie fits through the two holes next to DC IN.',
+  'In the box: put the left hole (4.5 mm in, 38 mm down) on the screw spot. The antenna must pass through the side hole.',
   'Corner holes match your standoffs (3.2 mm holes, 92 mm apart).',
 ]
 const page = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="279.4mm" viewBox="0 0 ${W} 279.4" font-family="Liberation Sans, Arial, sans-serif">
-${say(20, 14, 5, 'Alarm Rescue Board, draft 3, real size', 'font-weight="700"')}
+${say(20, 14, 5, 'Alarm Rescue Board, draft 3.1, real size', 'font-weight="700"')}
 ${say(20, 19.5, 3, 'Seen from above, the side with the parts. Not mirrored. Blue boxes are expected sizes, not measured.')}
 <g transform="translate(${X} ${Y})">
 <g>${inner(pads).replace(/#000000/gi, '#a8a8a8')}</g><g>${inner(ink)}</g>${outline}
-${[[4, 4], [96, 4], [4, 96], [96, 96], [11, 5.2], [20, 5.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="none" stroke="#000" stroke-width=".2"/>`).join('')}
+${[[4, 4], [96, 4], [4, 96], [96, 96], [11, 5.2], [20, 5.2], [4.5, 38.2, 1.85]].map(([x, y, r = 1.6]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#000" stroke-width=".2"/>`).join('')}
 <g transform="translate(0 108)">${line('M0 0H100' + ticks(10, (p, l) => `M${p} ${-l}V${l}`))}${say(50, 7, 3.4, 'This line must be exactly 100 mm', 'text-anchor="middle" font-weight="700"')}</g>
 <g transform="translate(-8 0)">${line('M0 0V100' + ticks(10, (p, l) => `M${-l} ${p}H${l}`))}${say(-50, -5, 3.4, 'This line must be exactly 100 mm', 'text-anchor="middle" font-weight="700" transform="rotate(-90)"')}</g>
 </g>

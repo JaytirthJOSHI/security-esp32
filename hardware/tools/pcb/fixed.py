@@ -1,6 +1,8 @@
 # ref: x, y, rotation (KiCad, counter-clockwise). Board 100 x 100 mm, origin top left, seen from the top.
 F={
 'H1':(4,4,0),'H2':(96,4,0),'H3':(4,96,0),'H4':(96,96,0),
+# H7 goes on the screw spot in the box's back wall. The board hangs from it, so its place sets where the antenna meets the side hole.
+'H7':(4.5,38.2,0),
 # J101 sits back from the edge: the cable lies on the board and is tied down through H5 and H6.
 'H5':(11,5.2,0),'H6':(20,5.2,0),'J101':(17,15.5,180),'J201':(47,5.6,180),'J401':(63.3,5.6,180),'J403':(75,5.6,180),'J402':(88.6,5.6,180),
 'F101':(23.4,13.3,0),'F201':(45.95,14.9,0),'D101':(35.2,9.2,180),'C101':(37.3,14.8,270),'C102':(31,23.95,0),'D102':(26.5,26,90),

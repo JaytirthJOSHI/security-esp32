@@ -1,65 +1,68 @@
-# NX-6 measuring checklist
+# Measuring checklist: the metal box
 
-Do this before any board outline is drawn. Do not remove parts from the NX-6.
+Do this before any PCB layout. Box known so far: metal, about 11 x 11 in (280 x 280 mm), indoors, with vent holes.
 
-**Safety:** unplug the transformer from the wall, then disconnect the battery, before touching the board. Steps marked LIVE need power back on.
+**Safety:** nothing plugged in, no battery connected, while you measure.
 
-## 1. Board, power off
+**Do not post photos that show an address, a serial number, a sensor ID or a code. This repo is public.**
 
-- [ ] Photo of every terminal strip with wires still attached, labels readable
-- [ ] Straight-down photos of both sides with a ruler in frame
+The planned layout is in [box-layout.svg](box-layout.svg).
 
-| Measure | Estimate | Real |
-|---|---|---|
-| Length | ~265 mm | |
-| Height | ~85 mm | |
-| Thickness (calipers) | 1.6 mm | |
-| Each hole: diameter, and X and Y from the bottom-left corner | | |
-| Edge notch: position, width, depth | | |
-| Groove depth in the plastic guides | | |
-| Which edges sit in the guides | | |
-| Back of board to closed door | | |
-| Tallest part on the NX-6 | | |
-| Terminal strip: distance from the board edge, and which edge | | |
+## 1. The box
 
-The two big capacitors on the draft are 31.5 mm tall standing up. If the door is closer than about 35 mm they must lie flat or change.
+| Measure, inside, in mm | Real |
+|---|---|
+| Width | |
+| Height | |
+| Depth, back wall to closed lid | |
+| Depth at the shallowest spot (lock, hinge, lid lip) | |
+| Metal thickness | |
 
-## 2. Terminal order
+- [ ] Straight-on photo of the open box with a ruler in it
+- [ ] Is the metal painted inside? If so, scrape a small bare ring where the antenna connectors go
 
-Copy the printed labels left to right, exactly as they appear.
+## 2. Mounting the board
 
-- [ ] Zones and COM: ______
-- [ ] Keypad POS, COM, DATA: ______
-- [ ] Siren, AUX, AC, battery: ______
-- [ ] Is there an EARTH terminal, and is a wire on it? ______
+- [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
+- [ ] Hole or screw size: ______
+- [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its right edge near the right wall)
+- [ ] Clearance above that area with the lid shut: ______ mm
 
-## 3. Power
+The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is 16 mm.
 
-- [ ] Transformer label: volts ______ VA ______ (AC or DC? ______)
-- [ ] LIVE: AC volts across the transformer with **nothing connected** to it: ______ VAC
+## 3. Battery
 
-This one decides the charger. Multiply the reading by 1.41. If the result is over 31 V, stop: draft 1 is not designed for it.
+- [ ] Clear space on the bottom: ______ x ______ x ______ mm
 
-- [ ] Battery label: volts ______ Ah ______ date ______
-- [ ] Siren label: volts ______ amps ______
+| Size | Typical battery (W x D x H) |
+|---|---|
+| 7 Ah, recommended | 151 x 65 x 95 mm, 2.2 kg |
+| 5 Ah, smallest sensible | 90 x 70 x 107 mm |
 
-## 4. Zones
+- [ ] Can it stand so it cannot tip onto the board? ______
+- [ ] Vent holes: where, how many, what size? ______ They must stay open.
 
-- [ ] End-of-line resistor value, normally 3.3k (orange orange red): ______
-- [ ] Resistor at the sensor or at the panel? ______
-- [ ] LIVE: volts from each zone to COM with doors shut, then open: ______
+## 4. Holes and cables
 
-## 5. Keypad line, LIVE
+- [ ] Existing cable holes: position and diameter: ______
+- [ ] Does the adapter's cable or plug fit through one? A 5.5 mm plug needs a 12 mm hole: ______
+- [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
+- [ ] Free space to the **right** of the box, for that antenna: ______ mm
+- [ ] Hole in the **right** wall: diameter ______ mm, its middle to the box floor ______ mm, its middle to the back wall ______ mm
+- [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
+- [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
+- [ ] What is the box mounted on: drywall, wood, brick or metal? ______
+- [x] Wi-Fi with the lid shut: works, about -67 dBm
+- [ ] Wi-Fi with the battery in the box and the lid shut: ______ dBm (-70 or better is good)
 
-- [ ] Keypad model: ______ how many: ______
-- [ ] POS to COM: ______ V
-- [ ] DATA to COM, idle: ______ V
-- [ ] DATA to COM with a 10k resistor from DATA to COM: ______ V
+## 5. The parts you already have
 
-The last two give the panel's pull-up value, which is a guess on sheet 8.
-
-## 6. Radio
-
-- [ ] CC1101 module: photo of both sides, pin names in order: ______
-- [ ] Label on the blue or green board or the seller page: 315, 433 or 868 MHz? ______
-- [ ] Wireless sensor models (SiX sensors are encrypted and will not work): ______
+- [x] ESP32 board: 15 pins per side, which fits
+- [ ] ESP32 board: the names printed next to the pins match sheet 3, on both sides: ______
+- [ ] ESP32 board: gap between the two pin rows, centre to centre: ______ mm (25.4 expected)
+- [ ] ESP32 board: length ______ width ______ mm (52 x 29 expected)
+- [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
+- [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
+- [ ] CC1101: the farthest sensor still comes through with the radio in the closed box: ______
+- [ ] Siren label: volts ______ amps ______, two wires or more? ______
+- [ ] Speaker label: ohms ______ watts ______

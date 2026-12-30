@@ -9,36 +9,20 @@
       "Root"
     ],
     [
-      "5d34d1d4-e0ea-58b1-b06c-86f87a36c2bc",
-      "power_input"
+      "06adaac1-10f9-5952-88b0-625b3d8134bf",
+      "power"
     ],
     [
       "c38d970b-089a-5fb0-acc7-24e5b59e1848",
       "battery"
     ],
     [
-      "b37fff7d-dbb2-5f6c-ae00-51dd9a713d94",
-      "supply_3v3"
+      "1e2634cf-9200-5fb5-a920-3317d64e4db2",
+      "brain"
     ],
     [
-      "d5eda880-1b1c-5588-b566-ad4805e69fcb",
-      "mcu"
-    ],
-    [
-      "fd53f5c9-9b28-59da-89d3-9a9d619b38e1",
-      "zones"
-    ],
-    [
-      "c74dd67d-90e1-5b0a-80d3-8e6067871a5d",
-      "outputs"
-    ],
-    [
-      "7e2a5d08-f4bc-535e-9e0e-37b35c7217d2",
-      "radio_io"
-    ],
-    [
-      "ce0c593a-fe1a-522a-af58-e19d942d045c",
-      "keypad"
+      "8e7efdeb-195c-507c-9e7f-3343f2f4ad58",
+      "sound"
     ]
   ],
   "text_variables": {}

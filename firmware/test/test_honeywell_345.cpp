@@ -31,8 +31,17 @@ static std::vector<int32_t> pulses(const uint8_t (&bytes)[8], bool flip, int jit
   return out;
 }
 
-// Both frames were accepted by rtl_433 23.11's own Honeywell decoder.
-static const uint8_t OPEN_FRAME[8] = {0xFF, 0xFE, 0x87, 0x72, 0x6B, 0x80, 0x93, 0xD1};
+// The sensor ID 12345 is made up. CRCs were worked out separately in Python.
+struct Sample { uint8_t event; uint8_t bytes[8]; };
+static const Sample SAMPLES[] = {
+    {0xA0, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0xA0, 0x0B, 0x45}},  // door open
+    {0x80, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0x80, 0x8B, 0x86}},  // door closed, or motion seen
+    {0x84, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0x84, 0x0B, 0x9D}},  // door closed + check-in
+    {0x00, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0x00, 0x08, 0x85}},  // motion clear
+    {0xE0, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0xE0, 0x8A, 0xC6}},  // door open + tamper
+    {0x88, {0xFF, 0xFE, 0x81, 0x23, 0x45, 0x88, 0x0B, 0xB5}},  // door closed + low battery
+};
+static const uint8_t (&OPEN_FRAME)[8] = SAMPLES[0].bytes;
 static const uint8_t TWOGIG_FRAME[8] = {0xFF, 0xFE, 0xA1, 0x23, 0x45, 0x4C, 0x74, 0x00};
 
 int main() {
@@ -40,13 +49,35 @@ int main() {
     auto f = decode(pulses(OPEN_FRAME, flip, 0));
     CHECK(f.has_value());
     if (f) {
-      CHECK(f->channel == 8 && f->id == 0x7726B);
-      CHECK(f->open() && !f->tamper() && !f->low_battery() && !f->heartbeat());
+      CHECK(f->channel == 8 && f->id == 0x12345);
+      CHECK(f->reed_open() && !f->tamper() && !f->low_battery() && !f->heartbeat());
     }
   }
   auto g = decode(pulses(TWOGIG_FRAME, false, 0));
   CHECK(g && g->channel == 0xA && g->id == 0x12345);
-  CHECK(g && !g->open() && g->tamper() && g->low_battery() && g->heartbeat());
+  CHECK(g && !g->reed_open() && g->tamper() && g->low_battery() && g->heartbeat());
+
+  // What each event byte means, as seen from real 5800 sensors in a 24 h test.
+  // Doors keep bit 0x80 set all the time, so only bit 0x20 tells open from closed.
+  struct Want { bool reed_open, motion, tamper, low_battery, heartbeat; };
+  const Want want[] = {
+      {true, true, false, false, false},   // A0
+      {false, true, false, false, false},  // 80
+      {false, true, false, false, true},   // 84
+      {false, false, false, false, false}, // 00
+      {true, true, true, false, false},    // E0
+      {false, true, false, true, false},   // 88
+  };
+  for (size_t i = 0; i < sizeof(want) / sizeof(want[0]); i++) {
+    auto s = decode(pulses(SAMPLES[i].bytes, false, 0));
+    CHECK(s && s->event == SAMPLES[i].event);
+    if (!s) continue;
+    CHECK(s->reed_open() == want[i].reed_open);
+    CHECK(s->motion() == want[i].motion);
+    CHECK(s->tamper() == want[i].tamper);
+    CHECK(s->low_battery() == want[i].low_battery);
+    CHECK(s->heartbeat() == want[i].heartbeat);
+  }
 
   for (int i = 0; i < 1000; i++) CHECK(decode(pulses(OPEN_FRAME, i & 1, 45)).has_value());
 

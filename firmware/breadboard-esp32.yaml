@@ -1,5 +1,5 @@
-# Gate G1 breadboard test: can this radio hear one Honeywell 5800 sensor?
-# Board: classic ESP-WROOM-32 dev board (NOT the ESP32-S3 on the final PCB).
+# Breadboard test: can this radio hear one Honeywell 5800 sensor?
+# Board: classic ESP32 dev board. The Alarm Rescue Board uses the same radio pins.
 #
 #   CC1101 module    ESP32 dev board
 #   VCC              3V3     <- never 5V or VIN, it kills the module
@@ -17,8 +17,14 @@
 #   esphome run firmware/breadboard-esp32.yaml
 #
 # Open and close a door sensor about a meter away. Success looks like:
-#   HONEYWELL id=7726B channel=8 OPEN ...
+#   HONEYWELL id=12345 channel=8 door=OPEN ...   (12345 is a made-up ID)
+# For a motion sensor, read the motion= part and ignore door=.
 # No Wi-Fi is needed: results print over the USB cable.
+#
+# If nothing is heard: one tested module was deaf at 345 MHz until its registers
+# FSCAL3..FSCAL0 (0x23 to 0x26) were set to E9 2A 00 1F. ESPHome 2026.12 always
+# writes A9 0A 20 0D there and has no setting for it. This has NOT been tried
+# with ESPHome on hardware yet. See docs/design-notes.md.
 
 esphome:
   name: alarm-breadboard
@@ -70,9 +76,10 @@ remote_receiver:
           auto f = honeywell_345::decode(x);
           if (!f) return;
           id(frames)++;
-          ESP_LOGI("HONEYWELL", "id=%05X channel=%u %s%s%s%s (event 0x%02X, frame #%u)",
+          ESP_LOGI("HONEYWELL", "id=%05X channel=%u door=%s motion=%s%s%s%s (event 0x%02X, frame #%u)",
                    (unsigned) f->id, (unsigned) f->channel,
-                   f->open() ? "OPEN" : "CLOSED",
+                   f->reed_open() ? "OPEN" : "CLOSED",
+                   f->motion() ? "yes" : "no",
                    f->tamper() ? " TAMPER" : "",
                    f->low_battery() ? " LOW-BATTERY" : "",
                    f->heartbeat() ? " HEARTBEAT" : "",

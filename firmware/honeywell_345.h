@@ -1,4 +1,4 @@
-// Decoder for Honeywell 5800-series (and 2GIG) 345 MHz door/window sensors.
+// Decoder for Honeywell 5800-series (and 2GIG) 345 MHz door, window and motion sensors.
 //
 // Frame: 64 bits, on/off keyed, Manchester coded, 156 us per half bit.
 //   FF FE | channel (4) | id (20) | event (8) | CRC-16 (16)
@@ -18,9 +18,12 @@ struct Frame {
   uint32_t id = 0;
   uint8_t event = 0;
 
-  bool open() const { return event & 0x80; }
-  bool tamper() const { return event & 0x40; }
+  // Doors and windows: use reed_open(). Seen from real sensors: A0 = open,
+  // 80 = closed, 84 = closed + check-in. Bit 0x80 stays set the whole time.
   bool reed_open() const { return event & 0x20; }
+  // Motion sensors: 80 = motion, 00 = clear. Never use this for a door.
+  bool motion() const { return event & 0x80; }
+  bool tamper() const { return event & 0x40; }
   bool alarm() const { return event & 0x10; }
   bool low_battery() const { return event & 0x08; }
   bool heartbeat() const { return event & 0x04; }

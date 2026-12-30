@@ -22,7 +22,7 @@
 "J201","1","BATTERY + / -","KF128-5.08-2P-AA","C474952","Through-hole","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 "J301","1","ESP32 left row","KH-2.54FH-1X15P-H8.5","C2932676","Through-hole","Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
 "J302","1","ESP32 right row","KH-2.54FH-1X15P-H8.5","C2932676","Through-hole","Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical"
-"J303","1","CC1101","KH-2.54FH-2X4P-H5.0","C55160383","Through-hole","Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical"
+"J303","1","CC1101","KH-2.54FH-2X4P-H5.0","C55160383","Through-hole","Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical"
 "J304","1","TAMPER / GND","KF128-5.08-2P-AA","C474952","Through-hole","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 "J305","1","IN1 / GND / IN2","KF128-5.08-3P-AA","C474953","Through-hole","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
 "J306","1","EXPANSION","KH-2.54FH-1X6P-H8.5","C2905416","Through-hole","Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical"

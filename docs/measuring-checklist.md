@@ -64,5 +64,7 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
 - [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
 - [ ] CC1101: the farthest sensor still comes through with the radio in the closed box: ______
-- [ ] Siren label: volts ______ amps ______, two wires or more? ______
-- [ ] Speaker label: ohms ______ watts ______
+- [x] Siren: Ademco, terminals GND, #2 and #1, two wires used
+- [ ] Siren label, on the case or the back: volts ______ amps ______ (6 to 12 V, 0.5 A expected)
+- [x] Speaker label: 16 ohm, 3 W
+- [ ] Speaker, with a multimeter: red to yellow ______ ohm (about 14 to 16 expected), black to red ______ (no connection expected)

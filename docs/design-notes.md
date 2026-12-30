@@ -110,6 +110,20 @@ A flat 7 Ah battery takes about 18 hours to charge.
 - The amplifier's I2C address is 0x2C. ESPHome's default is 0x2D.
 - **Radio deaf at 345 MHz:** the working driver needed FSCAL3 to FSCAL0 (0x23 to 0x26) set to `E9 2A 00 1F`. ESPHome 2026.12 always writes `A9 0A 20 0D` and has no setting for it. Test ESPHome on the breadboard first. If it is deaf, its CC1101 component needs a small patch.
 
+## Wiring the siren and speaker
+
+| Wire | Goes to |
+|---|---|
+| Siren black, its GND terminal | Siren - on this board |
+| Siren red, its #2 terminal | Siren + on this board |
+| Siren #1 terminal | Empty. Probably a second sound |
+| Speaker red | Speaker + (screw 1) |
+| Speaker yellow | Speaker - (screw 2) |
+| Speaker black | **Nothing.** In the photo it goes to the speaker's metal frame. Check with a multimeter, then cover the end with tape |
+
+- **Neither speaker wire may touch ground, the metal box or the black wire.** The amplifier drives both of them.
+- Disconnect the siren from the old alarm completely before wiring it to this board.
+
 ## Checked against a datasheet
 
 | Part | Checked |
@@ -124,7 +138,7 @@ A flat 7 Ah battery takes about 18 hours to charge.
 ## Not verified
 
 1. **Your ESP32 board.** The sockets follow the seller's photo of the 30-pin board, 15 pins per side. A 38-pin board does not fit. Compare the names printed on the real board with sheet 3. The gap between the rows should be 25.4 mm, worked out from the photo, and must be measured. The 24 mm in the seller's picture is between the mounting holes, not the pins.
-2. **Siren and speaker labels.**
+2. **Siren voltage and current.** It is an Ademco siren with its own driver board. 6 to 12 V and 0.5 A are expected, but no label with them has been seen yet.
 3. **Shorted siren wire.** On paper the converter protects itself and the ESP32 keeps running. Test it on the bench.
 4. **Footprints** exist and have the right pads, but the screw terminals, DC jack, resettable fuses and sockets have not been compared with the exact parts.
 5. **Other small parts** (diodes, transistors, inductors, capacitors) were picked from JLCPCB listings.

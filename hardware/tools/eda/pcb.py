@@ -29,6 +29,16 @@ t=pcbnew.PCB_TRACK(b); t.SetStart(q[0].GetPosition()); t.SetEnd(q[1].GetPosition
 # EasyEDA wants 10 mil between copper and a hole. The zip-tie holes had 9.9
 for r in('H5','H6'):
     for p in b.FindFootprintByReference(r).Pads(): p.SetLocalClearance(mm(.35))
+# U401's cooling pad: EasyEDA puts solder paste on every whole pad, 4 times too much here. So the four paste windows
+# become the pads, and tracks make the big copper area under them
+u=b.FindFootprintByReference('U401'); P=list(u.Pads()); big=[p for p in P if p.GetNumber()=='29' and p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD and p.IsOnLayer(pcbnew.F_Cu)]
+win=[p for p in P if p.GetNumber()=='' and p.IsOnLayer(pcbnew.F_Paste)]; msk=[p for p in P if p.GetNumber()=='' and not p.IsOnLayer(pcbnew.F_Paste)]
+assert (len(big),len(win),len(msk))==(1,4,1); q=big[0].GetBoundingBox(); gn=big[0].GetNet(); c=big[0].GetPosition(); assert abs(q.GetWidth()-mm(3.4))<9 and abs(q.GetHeight()-mm(9.7))<9
+ls=pcbnew.LSET(); [ls.AddLayer(l) for l in(pcbnew.F_Cu,pcbnew.F_Paste,pcbnew.F_Mask)]
+for p in win: p.SetNumber('29'); p.SetLayerSet(ls); p.SetNet(gn); p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+for p in big+msk: u.Delete(p)
+for i in range(-2,3):
+    t=pcbnew.PCB_TRACK(b); t.SetStart(V(c.x+i*mm(.6),c.y-mm(4.35))); t.SetEnd(V(c.x+i*mm(.6),c.y+mm(4.35))); t.SetWidth(mm(1)); t.SetLayer(pcbnew.F_Cu); t.SetNet(gn); b.Add(t)
 # EasyEDA measures the space between parts from the courtyard. KiCad has checked that already, with room to spare,
 # so here the outline is the real size of the part: its body and its pads
 box=lambda x:(x.GetLeft(),x.GetTop(),x.GetRight(),x.GetBottom()); h=mm(.025); todo=[]
@@ -39,4 +49,6 @@ for f in b.GetFootprints():
 for f,old,B in todo:
     for s in old: f.Delete(s)
     s=pcbnew.PCB_SHAPE(f,pcbnew.SHAPE_T_RECT); s.SetStart(V(B[0]+h,B[1]+h)); s.SetEnd(V(B[2]-h,B[3]-h)); s.SetWidth(mm(.05)); s.SetLayer(pcbnew.F_CrtYd); f.Add(s)
+# KiCad crashes if it fills copper right after pads were deleted, so save and load first
+pcbnew.SaveBoard('alarm.kicad_pcb',b); b=pcbnew.LoadBoard('alarm.kicad_pcb')
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard('alarm.kicad_pcb',b); print('nets renamed',sum(a!=c for a,c in ren.items()),'of',len(ren))

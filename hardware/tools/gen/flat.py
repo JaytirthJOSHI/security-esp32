@@ -18,6 +18,12 @@ for s,(dx,dy) in zip(sh,OFF):
         m.items.append(tuple(i))
 # JP301 is joined on the board. EasyEDA calls two joined nets an error, so here it is one net, wired across
 P={c.ref:c for c in m.syms}; m.wires.append((P['JP301'].p['1'],P['JP301'].p['2']))
+# EasyEDA wants a pin for every pad, so the plain holes get one that goes nowhere
+for c in m.syms:
+    if c.lid=='Mechanical:MountingHole':
+        c.lid='Mechanical:MountingHole_Pad'; m.used[c.lid]=1; (num,_,_,at,_),=k.P.pins('Mechanical','MountingHole_Pad'); dx,dy=k.tf(float(at[0]),float(at[1]),c.rot,c.mir)
+        c.p={num:(round(c.x+dx,3),round(c.y+dy,3))}; m.items.append(('nc',*c.p[num]))
+m.used.pop('Mechanical:MountingHole')
 # names for nets that have none
 if len(sys.argv)>2:
     import json

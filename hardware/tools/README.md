@@ -17,7 +17,7 @@ Needs Docker, Python 3 and git. Do not run them while you have unsaved work open
 | Make the real-size print | `sh print.sh` | writes `docs/board-1to1.pdf` |
 | Make the Gerbers | `sh gerbers.sh` | writes `hardware/fab/alarm-gerbers.zip` |
 | Make the direction picture | in `pcb/`, inside `kc`: `python3 marks.py ../../alarm.kicad_pcb ../out/marks.json`, then `node guide.js out/print-pads.svg out/print-ink.svg out/marks.json ../../docs/part-directions.png` | after `print.sh` |
-| Make the EasyEDA version | `sh easyeda.sh` | about 1 minute. Ends by comparing all three versions: 0 differences. This version has JP301 as one net, part outlines at their real size and 0.1 mm more room around H5 and H6, to suit EasyEDA's rule check |
+| Make the EasyEDA version | `sh easyeda.sh` | about 1 minute. Ends by comparing all three versions: 0 differences. This version has JP301 as one net, part outlines at their real size and 0.1 mm more room around H5 and H6, to suit EasyEDA's rule check. U401's cooling pad is four pads on a copper area, because EasyEDA puts paste on every whole pad |
 
 - `gen/parts.py` holds every part number. `gen/sheets.py` holds the circuit.
 - `route.sh` needs [Freerouting](https://github.com/freerouting/freerouting) 2.6.0 saved as `pcb/fr/fr.jar`.

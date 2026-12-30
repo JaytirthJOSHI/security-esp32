@@ -24,10 +24,10 @@ These do not change the board, but settle them before you use it:
 
 The order has to go through EasyEDA, because the coupon asks for a project made there.
 
-- [ ] In EasyEDA Pro, import `hardware/easyeda/alarm-easyeda.zip` as a KiCad project, as a **new** project, and save it online. Do not use the project from before 2026-12-30's fix.
+- [ ] In EasyEDA Pro, import `hardware/easyeda/alarm-easyeda.zip` as a KiCad project, as a **new** project, and save it online. Two earlier versions were imported on 2026-12-30. Do not order from those: they put 4 times too much solder paste under U401.
 - [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
-- [ ] Run its rule check (DRC). The first import gave 20 messages. 19 of them are fixed in the file, but the new file has not been checked in EasyEDA yet.
-- [ ] If "PCB and schematic netlist does not match" shows up, open "Import Changes" and look at the list. **Do not press Apply** before the difference is explained. Its cause is not known.
+- [ ] Run its rule check (DRC). The second version left one message, "netlist does not match", about the 7 plain holes. This version should clear it. **Do not press Apply** in "Import Changes".
+- [ ] Export the Gerber from EasyEDA and have it compared with the design before paying. The second version's copper, wiring and holes all matched. Its paste did not, which is how the U401 mistake was found.
 - [ ] Order from inside EasyEDA, so that the coupon counts.
 
 `hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly instead, but then the coupon may not work.

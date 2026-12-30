@@ -17,8 +17,9 @@ The screw cannot move, but the board can. So the hole's place on the board decid
 
 | Problem | Now |
 |---|---|
-| No hole on the board for the only usable screw | Added **H7**, 3.7 mm, 4.5 mm from the left edge and 38.2 mm from the top. No track had to move |
-| At the spot marked on the paper (10, 37), a hole would cut the VSYS power track and leave under 3 mm to the parts | H7 is 5.5 mm further left, in open space, with 4 mm to the nearest part |
+| No hole on the board for the only usable screw | Added **H7**, 3.8 mm from the left edge and 38.1 mm from the top |
+| At the spot marked on the paper (10, 37), a hole would cut the VSYS power track and leave under 3 mm to the parts | H7 is about 6 mm further left, in open space |
+| H7 was first 3.7 mm wide. In the photo of the paper test the screw looks like a #8: about 4.2 mm thick, head about 8 mm. It would not have fitted, and its head would have come within a fraction of a millimetre of C121's live end | H7 is 4.3 mm. C121 moved up 0.55 mm and C116 down 1.3 mm. The head now stays about 0.8 mm from live metal |
 | 8 mm standoffs put the radio low in the antenna hole | 12 mm |
 
 ## Does it fit?
@@ -38,10 +39,10 @@ The screw cannot move, but the board can. So the hole's place on the board decid
 | Wiring against the hand-written list | 96 nets, 0 differences |
 | KiCad rule check | 0 errors, 0 unconnected, 0 differences from the schematic. The same 9 harmless warnings |
 | EasyEDA version | 0 differences. **The import is still not tested** |
-| H7 in the Gerbers and drill file | Right place and size. Nearest copper 2.2 mm from the hole's edge, both sides |
-| Parts list and placement files | Same as before |
-| Power, fault and strobe simulations | Run again, all fine |
-| Compared with draft 3, item by item | H7 is new. Of the small ground holes, 3 are gone (2 beside H7, 1 of the spare ones at C125) and 2 moved by less than 1 mm. 2 part names moved, and the date line says DRAFT 3.1. Everything else is the same |
+| H7 in the Gerbers and drill file | Right place and size. Nearest copper 2.5 mm from the hole's edge, both sides |
+| Parts list and placement files | Same parts. In the placement file only C116 and C121 changed |
+| Power, fault and strobe simulations | Run on the first version of draft 3.1, all fine. The circuit has not changed since |
+| Compared with draft 3, item by item | H7 is new. C121 and C116 moved, with the short tracks at C116. Some small ground holes near them moved. 3 part names moved, and the date line says DRAFT 3.1. Everything else is the same |
 
 ### The factory files alone
 
@@ -49,14 +50,18 @@ The wiring was rebuilt from the Gerber copper and drill files, with a newly writ
 
 | Check | Result |
 |---|---|
-| Wiring | 96 nets, 452 pads, 437 plated holes. Nothing broken, nothing shorted. JP301's halves are joined on purpose |
+| Wiring | 96 nets, 452 pads, 439 plated holes. Nothing broken, nothing shorted. JP301's halves are joined on purpose |
 | Smallest gap between different nets | 0.20 mm |
 | Smallest hole, smallest gap between holes | 0.30 and 0.50 mm. The last one is right at JLCPCB's limit, as before |
 | Thinnest ring around a hole | 0.13 mm, only at U401's cooling holes, as before |
 | Copper to the board edge | 0.40 mm |
 
+## Paper test in the real box, 2026-12-30
+
+A hand-drawn sheet with the real screw and radio. The screw fits, the radio's pins are nearly on their marks, and the antenna goes through the side hole. The numbers printed on the radio, 1 and 2 at the top and 7 and 8 at the bottom, match the board. The paper sagged, so the exact height of the antenna in the hole is still not known. If it is off, turn the board slightly around the screw, or use a short SMA cable.
+
 ## Not solved
 
-1. **The paper check with H7 on the real screw spot.** It decides whether the antenna clears the hole. Do it before ordering. Without a printer, copy [paper-test.svg](../paper-test.svg) by hand. A hand drawing is only good to about 1 mm, so less than 2 mm of space around the antenna counts as not settled.
-2. The screw: its thickness, its length and what it holds on to.
-3. The opening behind the bottom left corner, where a stick-on standoff may not hold.
+1. The screw's real thickness and head size. Both come from a photo.
+2. A longer screw for the 12 mm spacer.
+3. The ESP32 was not part of the paper test. Measure the gap between its pin rows, 25.4 mm expected.

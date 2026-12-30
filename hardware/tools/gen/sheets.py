@@ -56,10 +56,10 @@ Three jobs:
     The ESP32 supply is separate and keeps running.''',1.45)
     s.box(10,190,232,222,'Mounting')
     for i in range(4): s.place('Mechanical:MountingHole',f'H{i+1}','M3',24+18*i,204,fp='MountingHole:MountingHole_3.2mm_M3',rp=(24+18*i,200),vp=(24+18*i,208))
-    s.place('Mechanical:MountingHole','H7','BOX SCREW',98,204,fp='MountingHole:MountingHole_3.7mm',rp=(98,200),vp=(98,208))
+    s.place('Mechanical:MountingHole','H7','BOX SCREW',98,204,fp='MountingHole:MountingHole_4.3mm_M4',rp=(98,200),vp=(98,208))
     s.text(114,197,'''H1 to H4: M3, no copper contact. Use 12 mm standoffs, 8 mm at the very
 least, so no solder joint can touch the metal box.
-H7: 3.7 mm, for the screw spot in the box's back wall.''',1.45)
+H7: 4.3 mm, for the screw spot in the box's back wall.''',1.45)
     return s
 def s2():
     s=Sheet('battery','2. Charger, battery protection, cutoff, load test',2)

@@ -32,13 +32,14 @@ The planned layout is in [box-layout.svg](box-layout.svg).
 - [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
   - Screw spot the owner wants to use: about **110 mm from the right wall, 105 mm above the box floor** (owner's estimate, 2026-12-30)
   - Measured against the board instead: about **10 mm from its left edge and 35 to 39 mm from its top edge**. The two estimates disagree by about 1 cm sideways and 8 mm in height
-  - Draft 3.1 has a hole for it, **H7, 4.5 mm from the left edge and 38.2 mm from the top edge**. The board hangs from the screw, so it sits about 5 mm further right and 1 mm higher than the paper did
-  - [ ] **Must do before ordering.** Cut out the new [board-1to1.pdf](board-1to1.pdf), or copy [paper-test.svg](paper-test.svg) by hand onto a 100 x 100 mm paper. Put H7 on the middle of the screw spot, keep the sheet level, and lay the real radio on it. The antenna must pass through the side hole without touching its edge, and the sheet must not touch the right wall. Free space above the antenna ______ mm, below it ______ mm, between board and right wall ______ mm
+  - Draft 3.1 has a hole for it, **H7, 4.3 mm wide, 3.8 mm from the left edge and 38.1 mm from the top edge**
+  - [x] Paper test in the box, 2026-12-30, with a hand-drawn sheet, the real screw and the real radio: the screw fits, the radio's pins are nearly on their marks, and the antenna goes through the side hole. The paper sagged. Held straight, the owner expects the antenna near the top of the hole. The sheet used a hole 0.7 mm further right than H7 is now
   - [ ] Antenna thickness where it passes through the hole: ______ mm
-  - [ ] Screw thickness ______ mm (3.5 mm or less fits). It must reach through the board and the 12 mm spacer into the box
+  - [ ] Screw thickness ______ mm (4.2 mm or less fits) and head ______ mm (8.2 mm or less). From a photo: head about 8 mm, in a hole about 3.8 mm, so probably a #8 screw
+  - [ ] It must reach through the board and the 12 mm spacer into the box, so the short screw from the paper test will not do
   - Another screw sits just below the board's bottom right corner. It misses the board's hole by about 1 cm. What it holds is not known
 - [ ] How far the screw spot's raised bump stands out from the back wall: ______ mm
-- [ ] Opening in the back wall, behind the board's bottom left corner: how far up and how far right it goes: ______ mm. A stick-on standoff has nothing to hold on to there
+- [x] Opening in the back wall, behind the board's bottom left corner. A photo shows it reaches under that corner, so no standoff there
 - [ ] Hole or screw size: ______
 - [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its right edge near the right wall)
 - [ ] Clearance above that area with the lid shut: ______ mm

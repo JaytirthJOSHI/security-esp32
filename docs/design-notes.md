@@ -69,11 +69,13 @@ A closed metal box weakens both radios. The box already has a hole in the right 
 - Owner's estimates, 2026-12-30: the middle of the hole is about 65 mm above the box floor and 25 mm from the back wall. The board's bottom edge then sits about **50 mm** above the box floor.
 - Use **12 mm standoffs**, not 8 mm. The radio then ends up about 22 mm from the back wall, near the middle of the hole, and there is more room for the wires behind the board. The box is metal, so the board must never touch the back wall.
 - With the real radio on a 100 x 100 mm sheet of paper in the box, its connector points out through the hole. The owner measured the first pin 11 mm from the bottom edge and 28 to 29 mm from the right edge. On the board, the pin nearest that corner is at 11.7 and 28.5 mm. The radio itself has not been laid on the real 1:1 print yet.
-- The board hangs from the box's screw spot through **H7**, a 3.7 mm hole 4.5 mm from the left edge and 38.2 mm from the top. It takes an M3 or a 3.5 mm screw, head or washer up to 7.4 mm wide. No copper is within 2 mm of it.
-- One screw does not hold the board alone: screwing the antenna on would twist it. Add standoffs at the corners, above all on the right side near the radio. The bottom left corner may have no metal behind it.
+- The board hangs from the box's screw spot through **H7**, a 4.3 mm hole 3.8 mm from the left edge and 38.1 mm from the top. It takes a screw up to 4.2 mm thick (#8) with a head up to 8.2 mm wide. There is then about 0.8 mm between the head and the nearest live metal, so do not use a bigger head or a metal washer wider than that. A thin nylon washer up to 8 mm is a good idea.
+- One screw does not hold the board alone: screwing the antenna on would twist it. Put standoffs at the **top right and bottom right** corners, where a photo shows flat metal, and at the top left if it clears the raised bump. **Not at the bottom left:** there is an opening behind it.
+- The screw spot is a raised bump. The spacer on the screw is 12 mm minus the height of the bump, so that the board sits level.
+- If the antenna sits too high or too low in the hole: the board can turn a little around the screw before the standoffs are fixed. One degree moves the antenna about 1.7 mm.
 - Hold the radio's connector still while screwing the antenna on, and support the radio so its socket does not carry the load.
 - Leave the right side of the box free. Turn the antenna upright if it has a hinge.
-- **Fallback:** keep the radio anywhere and use an SMA cable to an SMA female-to-female bulkhead adapter.
+- **Fallback:** keep the radio where it is and use a short SMA extension cable, SMA male to SMA female bulkhead, 10 to 15 cm. Plain SMA, **not RP-SMA**. The side hole is far wider than the bulkhead's thread, so it needs a big washer or a small plate on both sides.
 
 **Power cable.** It comes in through the knockout in the **left** wall, away from the antenna, because the adapter's cable can carry noise. It runs over the battery to the top left of the board, where the power parts are. Fit a rubber grommet so the metal edge cannot cut it. The battery stands about 18 mm off the left wall to leave room.
 

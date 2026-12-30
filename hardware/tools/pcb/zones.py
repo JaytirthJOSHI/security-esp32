@@ -24,7 +24,7 @@ new=0
 for i in range(0,49):
     for j in range(0,49):
         x,y=2+2*i,2+2*j
-        if (x<10.5 and 51<y<85) or (x<9.1 and 33.6<y<42.8) or ((x<8.6 or x>91.4) and (y<8.6 or y>91.4)): continue
+        if (x<10.5 and 51<y<85) or (x<8.5 and 33.4<y<42.8) or ((x<8.6 or x>91.4) and (y<8.6 or y>91.4)): continue
         near=[t for t in b.GetTracks() if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND' and math.hypot(T(t.GetPosition().x)-x,T(t.GetPosition().y)-y)<4.5]
         if near or not free(x,y): continue
         v=pcbnew.PCB_VIA(b); v.SetPosition(V(x,y)); v.SetDrill(mm(.3)); v.SetWidth(mm(.6)); v.SetNet(gn); b.Add(v); new+=1

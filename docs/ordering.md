@@ -20,13 +20,15 @@ These do not change the board, but settle them before you use it:
 - [ ] Which siren screw the red wire is on.
 - [ ] An adapter of **19 to 20 V DC**, 2 A or more. The 24 V, 2 A one that was looked at must not be used.
 
-## 1. Import into EasyEDA
+## 1. Upload to JLCPCB
 
-- [ ] Import `hardware/easyeda/alarm-easyeda.zip` into EasyEDA Pro as a KiCad project, and save it online. **Nobody has tried this import yet.**
-- [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
-- [ ] Rebuild the copper areas if it asks, then run its rule check (DRC). No unconnected wires, no shorts. The two halves of JP301 are joined on purpose.
+The owner chose on 2026-12-30 to upload straight to JLCPCB instead of going through EasyEDA.
 
-If the import looks wrong, do not repair it by hand. `hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly. The coupon may not work that way.
+- [ ] Upload `hardware/fab/alarm-gerbers.zip` on JLCPCB's quote page. Leave it zipped.
+- [ ] The preview shows a 100 x 100 mm board with 2 layers. It says DRAFT 3.1 and has the owl, all labels, 7 screw terminals and the hole H7 near the left edge.
+- [ ] **The coupon may not work this way.** Its rules ask for an EasyEDA project. Look at the cart before paying.
+
+EasyEDA did open `hardware/easyeda/alarm-easyeda.zip`, but its rule check listed 20 messages: 17 about spacing against its own rules, 2 about JP301, which is joined on purpose, and 1 netlist difference that nobody has looked into. Do not order from that project before that one is explained.
 
 ## 2. Board settings
 
@@ -40,7 +42,7 @@ If the import looks wrong, do not repair it by hand. `hardware/fab/alarm-gerbers
 ## 3. Assembly
 
 - [ ] Top side, 2 boards, "Confirm parts placement" on.
-- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use the lists EasyEDA makes.
+- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use lists from any other tool.
 - [ ] 51 kinds and 155 parts are found, and none is swapped for something else.
 
 ## 4. Check every direction

@@ -6,6 +6,8 @@ Do this before any PCB layout. Box known so far: metal, about 11 x 11 in (280 x 
 
 **Do not post photos that show an address, a serial number, a sensor ID or a code. This repo is public.**
 
+The planned layout is in [box-layout.svg](box-layout.svg).
+
 ## 1. The box
 
 | Measure, inside, in mm | Real |
@@ -23,7 +25,7 @@ Do this before any PCB layout. Box known so far: metal, about 11 x 11 in (280 x 
 
 - [ ] Are there posts, clips or holes already? Position of each from the bottom-left inside corner, X and Y: ______
 - [ ] Hole or screw size: ______
-- [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100)
+- [ ] Biggest flat clear area for the board: ______ x ______ mm (the target is 100 x 100, with its bottom edge near the box floor)
 - [ ] Clearance above that area with the lid shut: ______ mm
 
 The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standing on their sockets. The tallest single part is 16 mm.
@@ -44,9 +46,10 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 
 - [ ] Existing cable holes: position and diameter: ______
 - [ ] Does the adapter's cable or plug fit through one? A 5.5 mm plug needs a 12 mm hole: ______
-- [ ] Two spots for antennas, on the top or side, at least 100 mm apart: ______
-- [ ] What is outside those spots (wall, shelf, pipe)? ______
-- [ ] Largest existing vent hole: ______ mm. A 6.5 mm hole takes an SMA connector with no drilling.
+- [ ] 345 MHz antenna: widest part of its nut ______ mm, total length ______ mm
+- [ ] Free space **under** the box, for that antenna: ______ mm
+- [ ] Is there a vent hole of about 12 mm in the box floor already? Position: ______
+- [ ] Spot for a Wi-Fi antenna, on the top or side, 100 mm or more from the first: ______
 
 ## 5. The parts you already have
 
@@ -55,6 +58,6 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] ESP32 board: is there a tiny round gold antenna socket, or only a zigzag printed antenna? ______
 - [ ] ESP32 board: length ______ width ______ mm
 - [ ] CC1101 module: length ______ width ______ mm, and which edge has the screw-on connector: ______
-- [ ] CC1101 screw connector: a pin in the middle (male) or a hole (female)? ______
+- [ ] CC1101: how far the screw connector sticks out past the module's edge: ______ mm
 - [ ] Siren label: volts ______ amps ______, two wires or more? ______
 - [ ] Speaker label: ohms ______ watts ______

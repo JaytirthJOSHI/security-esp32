@@ -43,20 +43,26 @@ The adapter is always at a higher voltage than the battery, so the battery rests
 
 ## Antennas
 
-A closed metal box blocks both radios. Both antennas go outside.
+A closed metal box blocks both radios. Both antennas must be outside.
 
-| | 345 MHz (sensors) | 2.4 GHz (Wi-Fi) |
-|---|---|---|
-| On the module | Screw-on SMA connector | Depends on the ESP32 board |
-| Through the box | SMA male to SMA female **bulkhead** cable, 15 cm | See below |
-| Outside | The antenna from the 24 h test | Small stick or stick-on antenna |
+![Box layout](box-layout.svg)
 
-- **If the ESP32 board has a tiny round antenna socket** (U.FL or IPEX): add a U.FL to RP-SMA bulkhead cable and a Wi-Fi antenna. Some boards also need a tiny resistor moved to switch to the socket.
-- **If it has only a printed zigzag antenna:** it cannot work from inside the box. Get a board with an ESP32-WROOM-32**U** or 32**UE** module.
-- **Do not mix them up.** SMA and RP-SMA screw together but do not connect.
-- Drill 6.5 mm holes, or use a vent hole of that size. Take the board and battery out first, because metal chips cause shorts.
-- Keep the two antennas at least 100 mm apart, upright, and away from pipes.
-- Bare metal under the connector's nut makes the box part of the antenna. That helps, above all for a plain 217 mm quarter-wave whip.
+**345 MHz (sensors).** The radio plugs into the bottom edge of the board with its screw connector pointing down. The antenna from the 24 h test screws on from outside, through a hole in the box floor. No cable or adapter.
+
+- Drill 12 mm, or 2 mm more than the widest part of the antenna's nut. The nut then fits through the hole, so the radio does not have to line up perfectly.
+- Mount the board first, then mark the hole. The drawing's sizes are estimates.
+- The board's bottom edge sits about 5 mm above the box floor.
+- Leave free space under the box for the antenna. The box cannot stand on a shelf.
+- Hold the radio's connector still while screwing the antenna on, and support the radio so its socket does not carry the load.
+- **Fallback:** keep the radio anywhere and use an SMA cable to an SMA female-to-female bulkhead adapter in a 6.5 mm hole.
+
+**2.4 GHz (Wi-Fi).** This depends on the ESP32 board.
+
+- **Tiny round antenna socket** (U.FL or IPEX): add a U.FL to RP-SMA bulkhead cable and a Wi-Fi antenna. Some boards also need a tiny resistor moved to switch to the socket.
+- **Only a printed zigzag antenna:** it cannot work from inside the box. Get a board with an ESP32-WROOM-32**U** or 32**UE** module.
+- **Do not mix SMA and RP-SMA.** They screw together but do not connect.
+
+Keep the two antennas at least 100 mm apart. Take the board and battery out before drilling, because metal chips cause shorts.
 
 ## Power budget
 

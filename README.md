@@ -1,26 +1,33 @@
 # security-esp32
 
-**Alarm Rescue Board:** an ESP32-S3 board that replaces the main board in a Caddx NX-6 alarm panel and reuses the box, transformer, battery, wired zones, siren, keypads and Honeywell 5800 wireless sensors.
+**Alarm Rescue Board:** one board in a locked metal box. It holds an ESP32 board and a CC1101 radio in sockets, listens to Honeywell 5800 wireless sensors at 345 MHz, drives a siren and a speaker, and keeps running from a 12 V battery when the power goes out.
 
-**Status: schematic draft 1. Nothing has been built or tested.** There is no PCB layout yet, because the real NX-6 board has to be measured first.
+**Status: schematic draft 2. Nothing has been built or tested.** There is no PCB layout yet, because the metal box has to be measured first. No board gets ordered yet.
 
 This is a hobby project, not a certified alarm. Do not use it for smoke, fire or carbon monoxide, and do not rely on it to call for help.
 
 | Where | What |
 |---|---|
-| [docs/schematic.pdf](docs/schematic.pdf) | All 8 sheets, no KiCad needed |
-| [docs/design-notes.md](docs/design-notes.md) | What each sheet does, and what is still unverified |
-| [docs/audits/audit-1.md](docs/audits/audit-1.md) | Problems found so far |
-| [docs/measuring-checklist.md](docs/measuring-checklist.md) | What to measure on the NX-6 before layout |
+| [docs/schematic.pdf](docs/schematic.pdf) | All sheets, no KiCad needed |
+| [docs/design-notes.md](docs/design-notes.md) | How it works, runtime table, antennas, what is unverified |
+| [docs/cost.md](docs/cost.md) | What it costs and what to buy |
+| [docs/measuring-checklist.md](docs/measuring-checklist.md) | What to measure before layout |
+| [docs/audits/](docs/audits/) | Problems found so far |
 | [hardware/](hardware/) | KiCad 9 project, open `alarm.kicad_pro` |
-| [hardware/fab/bom.csv](hardware/fab/bom.csv) | Parts list with LCSC numbers where known |
-| [firmware/](firmware/) | Breadboard radio test for a classic ESP32 |
+| [hardware/fab/bom.csv](hardware/fab/bom.csv) | Parts list with LCSC numbers |
+| [firmware/](firmware/) | Breadboard radio test and sensor decoder |
 
 ## Check the schematic
 
 ```
 kicad-cli sch erc --severity-all --exit-code-violations hardware/alarm.kicad_sch
 kicad-cli sch export pdf hardware/alarm.kicad_sch -o docs/schematic.pdf
+```
+
+## Test the decoder
+
+```
+g++ -std=c++17 -Wall -Wextra -o /tmp/t firmware/test/test_honeywell_345.cpp && /tmp/t
 ```
 
 ## Breadboard radio test

@@ -15,7 +15,8 @@ for i,p in enumerate(parts):
     m=re.match(r'\n\t\(footprint "([^"]+)"',p)
     if not m: continue
     r=re.search(r'\(property "Reference" "([^"]+)"',p).group(1); assert m.group(1)==C[r]['fp']; parts[i]=p.replace('"%s"'%m.group(1),'"%s"'%nm(r),1); n+=1
-t=''.join(parts); cut=0; i=0
+t=''.join(parts); assert t.count('(pad "" np_thru_hole')==7; t=t.replace('(pad "" np_thru_hole','(pad "1" np_thru_hole') # to match the pin in the schematic. KiCad drops it when it saves
+cut=0; i=0
 while True:
     i=t.find('(fp_text user',i)
     if i<0: break

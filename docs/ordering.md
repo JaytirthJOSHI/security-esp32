@@ -22,11 +22,15 @@ These do not change the board, but settle them before you use it:
 
 ## 1. Import into EasyEDA
 
-- [ ] Import `hardware/easyeda/alarm-easyeda.zip` into EasyEDA Pro as a KiCad project, and save it online. **Nobody has tried this import yet.**
-- [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
-- [ ] Rebuild the copper areas if it asks, then run its rule check (DRC). No unconnected wires, no shorts. The two halves of JP301 are joined on purpose.
+The order has to go through EasyEDA, because the coupon asks for a project made there.
 
-If the import looks wrong, do not repair it by hand. `hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly. The coupon may not work that way.
+- [ ] In EasyEDA Pro, import `hardware/easyeda/alarm-easyeda.zip` as a KiCad project, as a **new** project, and save it online. Two earlier versions were imported on 2026-12-30. Do not order from those: they put 4 times too much solder paste under U401.
+- [ ] The board is 100 x 100 mm and says DRAFT 3.1. It has the owl, all labels, 7 screw terminals, the hole H7 near the left edge and copper on both sides.
+- [ ] Run its rule check (DRC). The second version left one message, "netlist does not match", about the 7 plain holes. This version should clear it. **Do not press Apply** in "Import Changes".
+- [ ] Export the Gerber from EasyEDA and have it compared with the design before paying. The second version's copper, wiring and holes all matched. Its paste did not, which is how the U401 mistake was found.
+- [ ] Order from inside EasyEDA, so that the coupon counts.
+
+`hardware/fab/alarm-gerbers.zip` can be uploaded to JLCPCB directly instead, but then the coupon may not work.
 
 ## 2. Board settings
 
@@ -40,15 +44,17 @@ If the import looks wrong, do not repair it by hand. `hardware/fab/alarm-gerbers
 ## 3. Assembly
 
 - [ ] Top side, 2 boards, "Confirm parts placement" on.
-- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use the lists EasyEDA makes.
+- [ ] Upload both `hardware/fab/jlcpcb-bom.csv` and `hardware/fab/jlcpcb-placement.csv`. Do not use the lists EasyEDA makes. If the parts sit beside their pads in the preview, stop: the two files then count from different corners.
 - [ ] 51 kinds and 155 parts are found, and none is swapped for something else.
 
 ## 4. Check every direction
 
 Put JLCPCB's preview next to [part-directions.png](part-directions.png).
 
-- [ ] **Q205 and Q207 first.** Their rotation in the file is a guess. The big metal tab must cover the big pad.
-- [ ] Then D104, C205, U341 and D101, which are new in draft 3.
+The first preview, on 2026-12-30, showed D101 backwards and Q205 and Q207 0.8 mm off their pads. The placement file is corrected, and a second preview the same day showed all three right. R212 and R225 are drawn with legs that miss their holes; real legs are bent to fit.
+
+- [ ] **D101 first.** The stripe must be at the end marked K, next to C101. Backwards, it shorts the 19 V input.
+- [ ] **Q205 and Q207.** The big metal tab must cover the big pad, and both legs must lie on their small pads.
 - [ ] Then everything else with a red mark, and the screw terminals.
 
 If one is wrong, turn it in the preview, or leave a note for JLCPCB with the part's name.

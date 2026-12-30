@@ -52,7 +52,8 @@ The board needs about **45 mm**: 8 mm standoffs, then the ESP32 and radio standi
 - [ ] Knockout in the **left** wall, for the power cable: same three numbers: ______
 - [ ] Big round knockout in the back, bottom right: diameter ______, middle to the right wall ______, middle to the box floor ______ mm
 - [ ] What is the box mounted on: drywall, wood, brick or metal? ______
-- [ ] **Wi-Fi test:** put a phone inside on 2.4 GHz Wi-Fi with mobile data off, shut the lid, and call it over an app. Does it ring? ______
+- [x] Wi-Fi with the lid shut: works, about -67 dBm
+- [ ] Wi-Fi with the battery in the box and the lid shut: ______ dBm (-70 or better is good)
 
 ## 5. The parts you already have
 

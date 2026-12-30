@@ -48,8 +48,8 @@
 <circle cx="713.2" cy="609.6" r="4" fill="#52606d"/>
 <line x1="565.8" y1="680.0" x2="565.8" y2="780" stroke="#52606d" stroke-width="1.5" />
 <circle cx="565.8" cy="680.0" r="4" fill="#52606d"/>
-<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">The ESP32's printed antenna (orange) sits in front of the big round knockout. If you punch that out,</text>
-<text x="143" y="822" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Wi-Fi may get through the wall behind the box. Test it first.</text>
+<text x="143" y="800" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">Wi-Fi already works with the lid shut, so the big round knockout (dashed) can stay closed. If the signal</text>
+<text x="143" y="822" font-size="17" text-anchor="start" fill="#1f2933" font-weight="400">gets weak later, punch it out: the ESP32's antenna end (orange) sits right in front of it.</text>
 <text x="1080" y="44" font-size="26" text-anchor="start" fill="#1f2933" font-weight="700">Close-up from above, cut through</text>
 <text x="1080" y="72" font-size="16" text-anchor="start" fill="#52606d" font-weight="400">Sizes are estimates. Measure with the real radio.</text>
 <rect x="1020" y="640" width="403" height="13" rx="0" fill="#9aa5b1" stroke="#1f2933" stroke-width="2" />

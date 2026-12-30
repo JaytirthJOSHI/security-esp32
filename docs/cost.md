@@ -26,7 +26,6 @@ A board larger than 100 x 100 mm costs more. JLCPCB's cart is the only final pri
 | Lid tamper switch, optional | 2 | guess |
 | Standoffs, battery terminal covers, rubber grommet | 4 | guess |
 | **Subtotal** | **18** | |
-| ESP32 board with an antenna socket and Wi-Fi antenna, only if Wi-Fi does not get out of the box | 8 | [Waveshare](https://www.waveshare.com/esp32-dev-kit-wroxx.htm) |
 
 Reused, so not counted: ESP32 board, CC1101 radio, 345 MHz antenna, siren, speaker, box. Battery not counted.
 
@@ -41,7 +40,7 @@ Reused, so not counted: ESP32 board, CC1101 radio, 345 MHz antenna, siren, speak
 | US import tax at 35 %, a guess | about 21 | probably 0 |
 | **All in** | **113 to 118** | **18** |
 
-Add 8 if you need the other ESP32 board. Shipping on the small items is not included. Check that the credit can pay for shipping and tax: that part is not confirmed.
+Shipping on the small items is not included. Check that the credit can pay for shipping and tax: that part is not confirmed.
 
 ## What brought it down
 

@@ -43,7 +43,7 @@ The adapter is always at a higher voltage than the battery, so the battery rests
 
 ## Antennas and box layout
 
-A closed metal box blocks both radios. The box already has a hole in the right wall, about 22 mm by eye.
+A closed metal box weakens both radios. The box already has a hole in the right wall, about 22 mm by eye.
 
 ![Box layout](box-layout.svg)
 
@@ -56,11 +56,12 @@ A closed metal box blocks both radios. The box already has a hole in the right w
 
 **Power cable.** It comes in through the knockout in the **left** wall, away from the antenna, because the adapter's cable can carry noise. It runs over the battery to the top left of the board, where the power parts are. Fit a rubber grommet so the metal edge cannot cut it. The battery stands about 18 mm off the left wall to leave room.
 
-**2.4 GHz (Wi-Fi).** The ESP32 board has only a printed antenna, so it needs a gap in the metal. Three options:
+**2.4 GHz (Wi-Fi).** No change needed. The ESP32 board has only a printed antenna, but it was tested inside the closed box, facing forward, and stayed connected. The signal was mostly -45 to -55 dBm and about -67 dBm at its latest reading. Around -70 or better is fine.
 
-1. **Try first, free:** put the ESP32's antenna end in front of the big round knockout in the back of the box, bottom right, and punch that knockout out. It is about 65 mm wide, which is large enough for 2.4 GHz to get through. It only helps if the wall behind is drywall or wood. **Not tested.**
-2. **About 8 dollars:** an ESP32 board with a 32U or 32UE module and its own Wi-Fi antenna.
-3. **No Wi-Fi:** sensors and siren can still work, but Home Assistant cannot see the board.
+Keep the ESP32 facing forward, with no copper, wires or battery in front of or behind its antenna end. Check the signal again once the battery and board are in. If it drops below about -75 dBm:
+
+1. Punch out the big round knockout in the back, bottom right. The ESP32's antenna end sits in front of it.
+2. Or use an ESP32 board with a 32U or 32UE module and its own antenna, about 8 dollars.
 
 Take the board and battery out before punching or drilling, because metal chips cause shorts.
 

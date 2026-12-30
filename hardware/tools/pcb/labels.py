@@ -2,8 +2,11 @@
 
 Run inside KiCad's Python: python3 labels.py in.kicad_pcb out.kicad_pcb
 """
+import os
 import sys
 import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import art
 
 mm, to = pcbnew.FromMM, pcbnew.ToMM
 SILK = pcbnew.F_SilkS
@@ -27,6 +30,8 @@ WORDS = [
 for i, t in enumerate(('5V    3V3', 'SCL    SDA', 'IO25  IO15', 'MISO  SCK', 'GND  MOSI', 'GND   GND', 'VSYS VSYS')):
     WORDS.append((88.6, 56.5 + 2.54 * i, t, 0.85, 0))
 
+WORDS += art.WORDS
+
 
 def rect(o, grow=0.0):
     q = o.GetBoundingBox() if hasattr(o, 'GetBoundingBox') else o.BBox()
@@ -45,7 +50,7 @@ def hit(a, boxes):
 
 def set_text(t, h, x, y, turn):
     t.SetTextSize(pcbnew.VECTOR2I(mm(h * 0.95), mm(h)))
-    t.SetTextThickness(mm(max(0.12, h * 0.16)))
+    t.SetTextThickness(mm(max(0.15, h * 0.16)))
     t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
     t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
     t.SetTextAngleDegrees(turn)
@@ -83,10 +88,25 @@ for t in list(b.GetTracks()):
     if t.GetClass() == 'PCB_VIA' and not t.IsTented(SILK):
         taken.append(rect(t, 0.05))
 for d in list(b.GetDrawings()):
-    if d.GetClass() == 'PCB_TEXT' and d.GetLayer() == SILK:
+    if d.GetClass() in ('PCB_TEXT', 'PCB_SHAPE') and d.GetLayer() == SILK:
         b.Delete(d)
 
+def apart(a, c):
+    return (max(a[0] - c[2], c[0] - a[2], 0) ** 2 + max(a[1] - c[3], c[1] - a[3], 0) ** 2) ** 0.5
+
+
+# the solder pads of each part, to see which part a name seems to belong to
+metal = {}
+for f in b.GetFootprints():
+    q = [rect(p) for p in f.Pads()]
+    metal[f.GetReference()] = (min(r[0] for r in q), min(r[1] for r in q), max(r[2] for r in q), max(r[3] for r in q))
+
 bad = []
+pictures = [rect(s) for s in art.draw(b, SILK)]
+for r in pictures:
+    if hit(r, taken) > 0.001:
+        bad.append(('artwork', [round(v, 1) for v in r]))
+taken += [tuple(v + d for v, d in zip(r, (-.1, -.1, .1, .1))) for r in pictures]
 for x, y, words, h, turn in WORDS:
     t = pcbnew.PCB_TEXT(b)
     t.SetText(words)
@@ -100,7 +120,7 @@ for x, y, words, h, turn in WORDS:
 print('words that touch something:', bad)
 
 hidden = []
-parts = sorted((f for f in b.GetFootprints()), key=lambda f: -len(f.GetReference()))
+parts = sorted((f for f in b.GetFootprints()), key=lambda f: (f.GetReference() not in ('Q205', 'Q207'), f.GetReference()[:2] != 'TP', f.GetReference()[0] not in 'DQU', f.GetReference()))
 for f in parts:
     t = f.Reference()
     name = f.GetReference()
@@ -111,6 +131,7 @@ for f in parts:
     near = lambda r: r[2] > x0 - 6 and r[0] < x1 + 6 and r[3] > y0 - 6 and r[1] < y1 + 6
     others = [r for n, r in bodies.items() if n != name and near(r)]
     close = [r for r in taken if near(r)]
+    rivals = [r for n, r in metal.items() if n != name and near(r)]
     best = None
     for h in (0.8,):
         for turn in (0, 90):
@@ -130,9 +151,10 @@ for f in parts:
                 a = (x - w, y - v, x + w, y + v)
                 if a[0] < 0.4 or a[1] < 0.4 or a[2] > 99.6 or a[3] > 99.6:
                     continue
-                cost = 50 * hit(a, close) + 1.5 * hit(a, others) + 0.1 * (abs(x - cx) + abs(y - cy)) + (0.1 if turn else 0) + (0.2 if h < 0.8 else 0)
+                wrong = max(0, min(apart(a, metal[name]), apart(a, (x0, y0, x1, y1)) + 0.3) - min((apart(a, r) for r in rivals), default=9))
+                cost = 50 * hit(a, close) + 4 * wrong + 1.5 * hit(a, others) + 0.1 * (abs(x - cx) + abs(y - cy)) + (0.1 if turn else 0) + (0.2 if h < 0.8 else 0)
                 if best is None or cost < best[0]:
-                    best = (cost, h, x - ox, y - oy, turn, hit(a, close))
+                    best = (cost, h, x - ox, y - oy, turn, hit(a, close) + (wrong > 1))
     _, h, x, y, turn, over = best
     set_text(t, h, x, y, turn)
     t.SetVisible(over < 0.02)

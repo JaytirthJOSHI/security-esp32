@@ -2,7 +2,7 @@
 
 **Alarm Rescue Board:** one board in a locked metal box. It holds an ESP32 board and a CC1101 radio in sockets, listens to Honeywell 5800 wireless sensors at 345 MHz, drives a siren and a speaker, and keeps running from a 12 V battery when the power goes out.
 
-**Status: schematic draft 2 and PCB layout draft 1. Nothing has been built or tested.** The layout is auto-routed, and heat and part positions still need checking against the real box and modules. Do not order it yet.
+**Status: schematic draft 2 and PCB layout draft 2. Nothing has been built or tested.** The layout is auto-routed, and heat and part positions still need checking against the real box and modules. Do not order it yet.
 
 **Fix before ordering:**
 - Q205 is too small if a battery is connected backwards or shorted while wall power is on. Until it is changed, unplug the adapter before touching the battery.
@@ -14,6 +14,7 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 
 | Where | What |
 |---|---|
+| [docs/status.md](docs/status.md) | **Start here:** what is done, what blocks the order, what to audit next |
 | [docs/schematic.pdf](docs/schematic.pdf) | All sheets, no KiCad needed |
 | [docs/design-notes.md](docs/design-notes.md) | How it works, runtime table, antennas, what is unverified |
 | [docs/cost.md](docs/cost.md) | What it costs and what to buy |
@@ -21,6 +22,9 @@ This is a hobby project, not a certified alarm. Do not use it for smoke, fire or
 | [docs/audits/](docs/audits/) | Problems found so far |
 | [hardware/](hardware/) | KiCad 9 project, open `alarm.kicad_pro` |
 | [hardware/fab/bom.csv](hardware/fab/bom.csv) | Parts list with LCSC numbers |
+| [hardware/fab/jlcpcb-bom.csv](hardware/fab/jlcpcb-bom.csv), [jlcpcb-placement.csv](hardware/fab/jlcpcb-placement.csv) | The two files to upload to JLCPCB |
+| [hardware/sim/](hardware/sim/) | Battery fault simulation |
+| [hardware/tools/](hardware/tools/) | Scripts that make the design |
 | [firmware/](firmware/) | Breadboard radio test and sensor decoder |
 
 ## Check the schematic

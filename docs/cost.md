@@ -1,6 +1,21 @@
 # Cost, draft 3
 
-**There is no new quote yet.** Draft 3 is an estimate: the real draft 2 cart plus the change in parts, at live JLCPCB prices from 2026-12-30. In US dollars, for 2 assembled boards. **Nothing has been ordered.**
+**Ordered on 2026-12-30.** 5 boards, 2 of them assembled, OSP finish, DHL with duties included. In US dollars.
+
+| | Paid order |
+|---|---|
+| Boards | 4.00 |
+| Assembly and parts | 67.25 |
+| Shipping | 37.59 |
+| Credit used | -107.34 |
+| Duty handling fee, customs, sales tax and payment fee | 8.50 |
+| **Paid** | **10.00** |
+
+The credit did not cover the duty handling fee. Before the credit, customs was 24.95. With it, 0.36.
+
+## The estimate before ordering
+
+The real draft 2 cart plus the change in parts, at live JLCPCB prices from 2026-12-30, for 2 assembled boards.
 
 | Change | Adds, about |
 |---|---|
@@ -27,7 +42,7 @@ Most of it is JLCPCB's loading fee, about 3.09 for each special part kind: the w
 
 # The old quote, draft 2
 
-**No longer valid.** Real JLCPCB cart from 2026-12-30, for PCB draft 2. JLCPCB assembles at least 2 boards, so this buys 5 bare boards with **two** of them assembled: one to use, one spare. **Nothing has been ordered.**
+**No longer valid.** Real JLCPCB cart from 2026-12-30, for PCB draft 2. JLCPCB assembles at least 2 boards, so this buys 5 bare boards with **two** of them assembled: one to use, one spare. This one was never ordered.
 
 ## The JLCPCB cart
 

@@ -1,0 +1,83 @@
+// Runs on a computer, no hardware needed:
+//   g++ -std=c++17 -Wall -Wextra -o /tmp/t firmware/test/test_honeywell_345.cpp && /tmp/t
+#include "../honeywell_345.h"
+#include <cstdio>
+#include <cstdlib>
+
+using honeywell_345::decode;
+using honeywell_345::Frame;
+
+static int failures = 0;
+#define CHECK(x) do { if (!(x)) { std::printf("FAIL line %d: %s\n", __LINE__, #x); failures++; } } while (0)
+
+// Turn 8 bytes into the signed microsecond pulses that ESPHome's on_raw gives.
+// flip swaps mark and space, jitter adds up to +/- that many microseconds per edge.
+static std::vector<int32_t> pulses(const uint8_t (&bytes)[8], bool flip, int jitter) {
+  std::vector<bool> half;
+  for (uint8_t byte : bytes)
+    for (int i = 7; i >= 0; i--) {
+      bool bit = (byte >> i) & 1;
+      half.push_back(bit != flip);
+      half.push_back(bit == flip);
+    }
+  std::vector<int32_t> out;
+  for (size_t i = 0; i < half.size();) {
+    size_t j = i;
+    while (j < half.size() && half[j] == half[i]) j++;
+    int us = int(j - i) * 156 + (jitter ? std::rand() % (2 * jitter + 1) - jitter : 0);
+    out.push_back(half[i] ? us : -us);
+    i = j;
+  }
+  return out;
+}
+
+// Both frames were accepted by rtl_433 23.11's own Honeywell decoder.
+static const uint8_t OPEN_FRAME[8] = {0xFF, 0xFE, 0x87, 0x72, 0x6B, 0x80, 0x93, 0xD1};
+static const uint8_t TWOGIG_FRAME[8] = {0xFF, 0xFE, 0xA1, 0x23, 0x45, 0x4C, 0x74, 0x00};
+
+int main() {
+  for (bool flip : {false, true}) {
+    auto f = decode(pulses(OPEN_FRAME, flip, 0));
+    CHECK(f.has_value());
+    if (f) {
+      CHECK(f->channel == 8 && f->id == 0x7726B);
+      CHECK(f->open() && !f->tamper() && !f->low_battery() && !f->heartbeat());
+    }
+  }
+  auto g = decode(pulses(TWOGIG_FRAME, false, 0));
+  CHECK(g && g->channel == 0xA && g->id == 0x12345);
+  CHECK(g && !g->open() && g->tamper() && g->low_battery() && g->heartbeat());
+
+  for (int i = 0; i < 1000; i++) CHECK(decode(pulses(OPEN_FRAME, i & 1, 45)).has_value());
+
+  // A frame in the middle of receiver noise.
+  auto p = pulses(OPEN_FRAME, false, 30);
+  std::vector<int32_t> noisy{80, -95, 700, -60, 156, -900};
+  noisy.insert(noisy.end(), p.begin(), p.end());
+  noisy.insert(noisy.end(), {-2000, 77, -400});
+  CHECK(decode(noisy).has_value());
+
+  // Every single-bit error in the 48 data bits must be rejected.
+  for (int bit = 16; bit < 64; bit++) {
+    uint8_t bad[8];
+    std::copy(std::begin(OPEN_FRAME), std::end(OPEN_FRAME), bad);
+    bad[bit / 8] ^= 0x80 >> (bit % 8);
+    CHECK(!decode(pulses(bad, false, 0)).has_value());
+  }
+
+  // Junk, empty and cut-off input.
+  CHECK(!decode({}).has_value());
+  CHECK(!decode({156, -156, 312}).has_value());
+  p.resize(p.size() / 2);
+  CHECK(!decode(p).has_value());
+  int hits = 0;
+  for (int i = 0; i < 2000; i++) {
+    std::vector<int32_t> n;
+    for (int k = 0; k < 400; k++) { int us = 60 + std::rand() % 400; n.push_back(k & 1 ? -us : us); }
+    hits += decode(n).has_value();
+  }
+  CHECK(hits == 0);
+
+  std::printf(failures ? "%d check(s) failed\n" : "all checks passed\n", failures);
+  return failures != 0;
+}

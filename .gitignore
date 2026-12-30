@@ -1,0 +1,14 @@
+# Never commit passwords or keys
+secrets.yaml
+
+# ESPHome build output
+.esphome/
+
+# KiCad local files
+*.kicad_prl
+*-backups/
+*.lck
+*.bak
+~*
+fp-info-cache
+_autosave-*

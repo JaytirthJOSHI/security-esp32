@@ -1,6 +1,6 @@
 """Make the bracket that holds the board 12 mm off the back wall of the metal box.
 
-    pip install manifold3d trimesh numpy
+    pip install manifold3d==4.0.0 trimesh numpy
     python3 make_bracket.py ../alarm.kicad_pcb mounting-bracket.stl
 
 Sizes in mm. x and y are counted from the board's top left corner, y downwards, as in KiCad.
